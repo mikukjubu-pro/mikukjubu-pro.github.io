@@ -50,6 +50,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/" />
   </url>
   <url>
+    <loc>https://mikukjubu.com/blog/integrated-research/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/integrated-research/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/integrated-research/" />
+  </url>
+  <url>
     <loc>https://mikukjubu.com/blog/claude-skills/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/claude-skills/" />
