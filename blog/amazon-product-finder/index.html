@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>셀러 계정 없이 아마존 잘 팔리는 제품 찾기 — 클로드 스킬 · 미국주부</title>
+<meta name="description" content="카테고리 이름만 넣으면 클로드가 검색량·베스트셀러 100개·새로 뜨는 상품·30점 점수표·롱테일 키워드까지. 셀러 계정 없이, 카테고리 하나 약 8센트." />
+
+<link rel="canonical" href="https://mikukjubu.com/blog/amazon-product-finder/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/amazon-product-finder/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/amazon-product-finder/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FFF6E8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/mk.css?v=20260924" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+  .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
+  .tldr p{margin:0} .tldr p + p{margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .st{background:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:5px 5px 0 var(--edge)}
+  .st .no{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em;margin:0 0 6px}
+  .st .t{display:block;font-family:var(--disp);font-size:18px;color:var(--plum);margin-bottom:6px}
+  .st p{margin:0;line-height:1.55}
+  .tbl{overflow-x:auto;margin:14px 0 8px}
+  .tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 12px;border-bottom:2px solid var(--edge);text-align:left;font-size:14.5px;vertical-align:top}
+  .tbl th{background:var(--lilac);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .tbl tr:last-child td{border-bottom:0}
+  .need{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .need.must{background:var(--coral);color:var(--ink)} .need.opt{background:var(--cream-2)}
+  .warn{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:20px 24px;margin:16px 0 6px}
+  .warn p{margin:0} .warn p + p{margin-top:8px}
+  figure.shot{margin:24px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff;margin:0}
+  figure.shot.narrow img{max-width:460px;margin:0 auto}
+  figure.shot figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em;text-align:center}
+  .yt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+  .vid{position:relative;aspect-ratio:16/9;margin:20px 0 8px;border:var(--bd) solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);background:#000}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .small{font-size:14.5px;color:var(--ink-soft)}
+  /* 스킬 카드 */
+  .sk{display:grid;grid-template-columns:240px 1fr;gap:20px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;padding:18px;box-shadow:6px 6px 0 var(--edge);margin:22px 0}
+  .mk-article a.sk:not(.pill):not(.pill-line){color:var(--ink);border-bottom:var(--bd) solid var(--edge);transition:transform .16s ease,box-shadow .16s ease}
+  .mk-article a.sk:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0}
+  .sk .lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .sk .lv.free{background:var(--lime)}
+  .sk h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0 0 8px;color:var(--plum)}
+  .sk ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65}
+  .sk .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--coral)}
+  /* 모음 글 — 카드 3열 (2026-12-01 2차) */
+  .page-head.compact{padding-top:26px;padding-bottom:22px}
+  .page-head.compact h1{font-size:clamp(28px,3.6vw,42px)}
+  .skhub{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
+  .skhub .lead1{font-size:15.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .sc{display:flex;flex-direction:column;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+  .sc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:var(--bd) solid var(--edge);margin:0}
+  .sc-b{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+  .sc .lv{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px}
+  .sc .lv.free{background:var(--cream-2)}
+  .sc h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0;color:var(--plum)}
+  .auto{background:var(--lime);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}
+  .auto .ak{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:4px}
+  .auto p{margin:0;font-size:15.5px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12.5px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;background:#fff}
+  .sc .go{margin-top:auto;font-weight:800;color:var(--coral)}
+  .hub-bar{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+  .memnote{background:#fff;border:var(--bd) dashed var(--edge);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.7;margin:20px 0 0}
+  .skhub .srcs{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:18px 0 0;letter-spacing:.03em}
+  @media(max-width:1000px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}.sk{grid-template-columns:1fr}
+    .tbl table{min-width:0}.tbl th,.tbl td{padding:9px 8px;font-size:13.5px;word-break:keep-all;overflow-wrap:break-word}
+    .tbl td:first-child{min-width:92px}.need{font-size:10px;padding:2px 6px}}
+</style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="셀러 계정 없이 아마존 잘 팔리는 제품 찾기 — 클로드 스킬" />
+<meta property="og:description" content="카테고리 이름만 넣으면 클로드가 검색량·베스트셀러 100개·새로 뜨는 상품·30점 점수표·롱테일 키워드까지. 셀러 계정 없이, 카테고리 하나 약 8센트." />
+<meta property="og:url" content="https://mikukjubu.com/blog/amazon-product-finder/" />
+<meta property="og:image" content="https://mikukjubu.com/img/amazon-product-finder-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/amazon-product-finder-cover.png" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "셀러 계정 없이 아마존 잘 팔리는 제품 찾기 — 클로드 스킬", "description": "카테고리 이름만 넣으면 클로드가 검색량·베스트셀러 100개·새로 뜨는 상품·30점 점수표·롱테일 키워드까지. 셀러 계정 없이, 카테고리 하나 약 8센트.", "image": "https://mikukjubu.com/img/amazon-product-finder-cover.png", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ko", "author": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "publisher": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "mainEntityOfPage": "https://mikukjubu.com/blog/amazon-product-finder/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "아마존 셀러 계정이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이 스킬은 셀러센트럴을 열지 않고 DataForSEO에서 아마존·구글 검색 데이터를 가져와요. 셀러 계정 없이 팔 제품을 먼저 고를 수 있어요."}}, {"@type": "Question", "name": "데이터 값은 얼마나 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 한 번 카테고리 1개면 약 8센트, 3개면 약 10센트였어요. 매주 기록(카테고리 3개 × 상품 10개)은 한 달 약 22센트예요. DataForSEO는 처음 충전이 최소 50달러이고 남은 돈은 없어지지 않아요."}}]}
+</script>
+<!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yx5quzbfyr");
+</script>
+</head>
+<body>
+
+<header class="mk-nav">
+  <div class="wrap mk-nav-in">
+    <a href="/" class="mk-logo" aria-label="미국주부 홈">
+      <span class="mk-tile">M</span>
+      <span>미국주부<small>Mompreneur Diary</small></span>
+    </a>
+    <nav class="mk-menu" id="mkMenu">
+      <a href="/#youtube">영상</a>
+      <a href="/blog/">블로그</a>
+      <a href="/blog/claude-skills/">클로드 스킬</a>
+      <a href="/blog/#game">게임</a>
+      <a href="/tools/">추천 프로그램</a>
+      <a href="/contact/">문의</a>
+      <a href="/en/" class="lang">EN ↗</a>
+    </nav>
+    <div class="mk-nav-right">
+      <a href="/contact/" class="pill pill-coral">1:1 컨설팅 <span class="ar">↗</span></a>
+      <button class="mk-burger" id="mkBurger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag" style="color:var(--coral)">클로드 스킬</span>
+    <h1>셀러 계정 없이<br />아마존 잘 팔리는 제품 찾기</h1>
+  </div>
+</section>
+
+<main class="mk-article">
+<p class="hand">영상에서 보여 드린 순서를 그대로 스킬 하나로</p>
+
+<div class="tldr">
+  <p><b>한 줄 요약.</b> 클로드에 <b>카테고리 이름</b>만 넣으면 검색량 비교 → 베스트셀러순 100개 → 새로 뜨는 상품 거르기 → 알렉사에 물을 질문 → 30점 점수표 → 롱테일 키워드 → 매주 판매 순위 기록표까지 순서대로 해 줘요.</p>
+  <p><b>아마존 셀러 계정 없이</b> 돼요. 데이터 값은 카테고리 하나에 <b>약 8센트</b>였어요. 스킬 파일은 <b>유튜브 멤버십 열정 등급</b> 회원분들께 드려요.</p>
+</div>
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">열정 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-white" href="https://www.youtube.com/watch?v=Ls86KOHD-rA" target="_blank" rel="noopener">▶ 유튜브에서 영상 보기</a>
+</div>
+<p class="small">한 달만 가입하셔도 받은 스킬은 계속 쓰실 수 있어요. 고친 판·새 스킬과 피드백은 멤버십을 유지하실 때 받으실 수 있어요.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/Ls86KOHD-rA" title="셀러 계정 없이 아마존 잘 팔리는 제품 찾기 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+<h2>이렇게 말하면 돼요</h2>
+<div class="steps">
+  <div class="st"><p class="no">처음 찾을 때</p><span class="t">여러 카테고리</span><p>「아마존 제품 찾아줘. 욕실 수납, 주방 수납, 반려동물 소품」 — 1~5개, 한국어로 쓰셔도 돼요.</p></div>
+  <div class="st"><p class="no">하나만 볼 때</p><span class="t">카테고리 하나</span><p>「세탁실 수납 카테고리 괜찮은지 봐줘」</p></div>
+  <div class="st"><p class="no">일주일 뒤</p><span class="t">기록 이어 쓰기</span><p>지난번 CSV 파일을 같이 올리고 「이번 주 판매 기록 추가해 줘」</p></div>
+</div>
+
+<h2>클로드가 자동으로 하는 일</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>단계</th><th>하는 일</th><th>데이터 값</th></tr></thead>
+  <tbody>
+    <tr><td>① 검색량 비교</td><td>카테고리마다 아마존 검색어 8개 검색량 + 구글 1년 추세</td><td>약 2.5센트</td></tr>
+    <tr><td>② 베스트셀러순 100개</td><td>「지난달 구매」 합 · 리뷰 중간값 · 가격 중간값 · 리뷰 500개 미만 상품 수</td><td>카테고리당 0.33센트</td></tr>
+    <tr><td>③ 새로 뜨는 상품 거르기</td><td>최근 상품 번호(B0F·B0G·B0H) + 리뷰 500개 미만 + 지난달 1,000개 이상 → 후보 상세(판매 순위)</td><td>상품당 0.5센트</td></tr>
+    <tr><td>④ 알렉사 질문</td><td>리뷰 불만 순위 · 바라는 점 · 한 달 가격을 물어볼 질문</td><td>0원</td></tr>
+    <tr><td>⑤ 점수표</td><td>판매 · 리뷰 장벽 · 급상승 · 고칠 틈 · 가격 · 판매 순위 (30점)</td><td>0원</td></tr>
+    <tr><td>⑥ 롱테일 키워드</td><td>고른 제품의 연관 검색어 + 검색량, 제목·특징·설명 중 어디에 넣을지</td><td>약 3센트</td></tr>
+    <tr><td>⑦ 키파</td><td>가격 그래프 보는 법 안내</td><td>0원</td></tr>
+    <tr><td>⑧ 기록표</td><td>매주 같은 상품을 다시 불러 CSV에 한 줄씩</td><td>한 달 약 22센트</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>직접 돌려 본 결과 — 세탁실 수납</h2>
+<p>스킬을 만든 날(2026년 11월 27일) 「세탁실 수납」 하나로 처음부터 끝까지 돌려 봤어요. 오류 없이 끝났고, 데이터 값은 <b>8센트</b>였어요.</p>
+<p>결론부터 말씀드리면, 세탁실 수납은 처음 시작하시기엔 <b>어려운 카테고리</b>로 나왔어요. 베스트셀러순 상위 20개의 리뷰 중간값이 1만 1,100개였거든요. 그런데 그 안에서 <b>세탁기·건조기 사이에 들어가는 슬림 바퀴 수납 카트</b>가 새로 뜨는 종류로 잡혔어요.</p>
+<div class="tbl">
+<table>
+  <thead><tr><th>베스트셀러순 100개 (laundry organizer)</th><th>값</th></tr></thead>
+  <tbody>
+    <tr><td>「지난달 구매」 합</td><td>242,800개+</td></tr>
+    <tr><td>리뷰 중간값 (100개 / 상위 20개)</td><td>2,800개 / 11,100개</td></tr>
+    <tr><td>가격 중간값</td><td>19.77달러</td></tr>
+    <tr><td>리뷰 500개 미만 상품</td><td>16개</td></tr>
+  </tbody>
+</table>
+</div>
+<p>슬림 카트를 알렉사에 물어봤더니 불만이 아주 적었어요. 그래서 <b>선반을 두껍게 하고 견디는 무게를 적어 둔 제품</b>이라면 들어갈 틈이 보이는 거죠. 점수표 전체, 롱테일 키워드 11개, 첫 주 기록표는 회원 자료실에 그대로 올려 두었어요.</p>
+<figure class="shot narrow"><img src="/img/amazon-product-finder-alexa.jpg" alt="아마존 알렉사에 리뷰 불만 순위를 물어본 화면 — 몇 번 나왔는지까지 정리" width="828" height="849" loading="lazy" /><figcaption>알렉사에 리뷰 불만 순위를 물어본 화면 (영상 속 조리도구 거치대)</figcaption></figure>
+<figure class="shot"><img src="/img/amazon-product-finder-keepa.jpg" alt="키파 확장을 깔면 아마존 상품 설명 아래에 붙는 가격 그래프 — 109일 치" width="1300" height="604" loading="lazy" /><figcaption>키파 가격 그래프 — 가격은 처음 기록부터 다 보여요</figcaption></figure>
+
+<h2>필요한 것</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>준비물</th><th></th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 Pro 이상</td><td><span class="need must">꼭 필요</span></td><td>미국 기준 월 20달러(1년 결제 시 200달러). 미국주부가 Pro 이상에서 만들고 시험한 스킬이라, 클로드 무료 요금제로는 쓰지 마세요 (<a href="https://support.claude.com/en/articles/8325606" target="_blank" rel="nofollow noopener">클로드 요금제 안내</a>)</td></tr>
+    <tr><td>DataForSEO 계정</td><td><span class="need must">꼭 필요</span></td><td>구글·아마존 검색 데이터를 쓴 만큼만 돈을 내고 가져오는 곳이에요. 처음 충전은 <b>최소 50달러</b>이고 남은 돈은 없어지지 않아요 (<a href="https://dataforseo.com/help-center/minimum-payment" target="_blank" rel="nofollow noopener">DataForSEO 안내</a>)</td></tr>
+    <tr><td>클로드 데스크톱 앱 또는 claude.ai</td><td><span class="need must">꼭 필요</span></td><td>스킬 파일을 올리고 DataForSEO를 연결하는 곳이에요</td></tr>
+    <tr><td>아마존 셀러 계정</td><td><span class="need opt">필요 없음</span></td><td>셀러센트럴을 열지 않아요. 팔 제품을 정하기 전에 쓰시면 돼요</td></tr>
+    <tr><td>Claude in Chrome 확장</td><td><span class="need opt">있으면 좋음</span></td><td>있으면 클로드가 아마존 상품 페이지의 알렉사에 직접 물어봐요. 없으면 질문만 만들어 드리니까 직접 물어보고 답을 붙여 넣으시면 돼요</td></tr>
+    <tr><td>키파(Keepa) 확장</td><td><span class="need opt">있으면 좋음</span></td><td>설치하면 아마존 상품 설명 아래에 가격 그래프가 붙어요. 판매 순위 그래프만 유료라서, 순위는 이 스킬의 기록표로 직접 쌓아요</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>설치는 처음 한 번, 이렇게 해요</h2>
+<p>스킬 파일을 받아서 클로드에 올리는 순서는 <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>에 그림과 같이 정리해 두었어요. 이 스킬은 거기에 <b>DataForSEO 연결 하나만</b> 더 하시면 돼요.</p>
+<ol>
+  <li>클로드 왼쪽 <b>Plugins</b> → 오른쪽 위 <b>Add</b> → <b>Add custom connector</b>를 고르세요.</li>
+  <li>이름과 주소를 아래 화면처럼 넣고 Continue → Add → Approve를 누르시면 돼요.</li>
+</ol>
+<figure class="shot narrow"><img src="/img/amazon-product-finder-connector.jpg" alt="Add custom connector 창 — 이름 DataForSEO와 주소를 넣고 Continue" width="900" height="962" loading="lazy" /><figcaption>「Add custom connector」 창 — 이름과 주소를 넣고 Continue</figcaption></figure>
+
+<h2>값·안 되는 것</h2>
+<ul>
+  <li>처음 한 번: 카테고리 1개 약 8센트 · 3개 약 10센트예요. (2026년 11월 28일 「주방 수납」 하나로 클로드 웹에서 다시 돌려 봤을 때도 8센트였어요.)</li>
+  <li>매주 기록 (카테고리 3개 × 상품 10개, 주 1회): 한 달 약 22센트예요.</li>
+  <li>판매량은 「지난달 구매」 표시로 보는 거라 정확한 숫자가 아니라 「1,000개+」 같은 구간이에요. 50개 아래로 팔리는 상품은 표시가 아예 안 떠요.</li>
+  <li>지나간 판매 순위 기록은 어디에도 없어서, 기록표는 첫 기록 날부터 쌓여요.</li>
+  <li>리뷰 글은 DataForSEO로 못 봐서 알렉사 질문으로 대신해요. 아마존 페이지를 여러 개 열면 「사람인지 확인」 창이 뜰 수 있어서, 상품 1~2개에 질문 2~3개만 하시는 게 좋아요.</li>
+</ul>
+
+<h2>스킬 받기 (열정 등급)</h2>
+<p>스킬 파일(zip), 그대로 쓰는 말, 세탁실 수납으로 돌려 본 점수표·롱테일 전체는 <b>유튜브 멤버십 열정 등급 자료실</b>에 있어요. 비밀번호는 회원 전용 게시물에 올려 드려요.</p>
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">열정 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-white" href="/blog/claude-skills/">다른 클로드 스킬 보기</a>
+</div>
+<div class="memnote"><b>📌 멤버십 안내</b> 한 달만 가입하셔도 그때 받으신 스킬은 그 뒤에도 계속 쓰실 수 있어요. 다만 클로드나 아마존 규칙이 바뀌면 스킬도 고친 판이 나오고, 새 스킬도 계속 늘어나요. <b>고친 판과 새 스킬을 받으시고, 저한테 피드백·질문을 주고받으시려면 멤버십을 계속 유지해 주셔야 해요.</b></div>
+<p class="small">받는 법·올리는 법은 <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>에 있어요. 이 스킬 하나만 필요하시면 <a href="/contact/">문의 폼</a>으로 알려 주세요.</p>
+
+<h2>출처</h2>
+<p><a href="https://dataforseo.com/help-center/minimum-payment" target="_blank" rel="nofollow noopener">DataForSEO 「최소 결제 금액」</a> ·
+<a href="https://support.claude.com/en/articles/12012173" target="_blank" rel="nofollow noopener">클로드 「Claude in Chrome 시작하기」</a> ·
+<a href="https://support.claude.com/en/articles/8325606" target="_blank" rel="nofollow noopener">클로드 요금제 안내</a> ·
+<a href="https://support.claude.com/en/articles/17740565" target="_blank" rel="nofollow noopener">클로드 「Plugins 페이지」</a> · 미국주부 직접 테스트(2026년 11월 27일 세탁실 수납 · 11월 28일 주방 수납)</p>
+<p class="updated">2026년 12월 1일 기준 · 데이터 값·요금은 바뀔 수 있어요 · 협찬 아님</p>
+
+<a href="/blog/claude-skills/" class="back">← 클로드 스킬 모음으로</a>
+</main>
+
+<footer class="mk-ft">
+  <div class="wrap">
+    <div class="mk-ft-top">
+      <div class="mk-ft-brand">
+        <a href="/" class="mk-logo"><span class="mk-tile">M</span><span>미국주부<small>Mompreneur Diary</small></span></a>
+        <p>미국에서 1인 사업하는 한국 주부. 온라인 마케팅 · 드랍쉬핑 · 온라인 셀러 컨설팅.</p>
+      </div>
+      <div class="mk-ft-col">
+        <h5>둘러보기</h5>
+        <a href="/#youtube">영상</a>
+        <a href="/blog/">블로그</a>
+        <a href="/blog/claude-skills/">클로드 스킬</a>
+        <a href="/blog/#game">게임</a>
+        <a href="/tools/">추천 프로그램</a>
+        <a href="/contact/">문의</a>
+      </div>
+      <div class="mk-ft-col">
+        <h5>커뮤니티 · 연결</h5>
+        <a href="https://www.youtube.com/@mikukjubu" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+        <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 →</a>
+        <a href="https://discord.gg/HgDDT2C6rs" target="_blank" rel="noopener">Discord 커뮤니티 →</a>
+        <a href="https://www.instagram.com/mikukjubu/" target="_blank" rel="noopener">인스타그램 @mikukjubu →</a>
+      </div>
+    </div>
+    <div class="mk-ft-bot">
+      <span>© 2026 미국주부 · Mompreneur Diary. All rights reserved.</span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/disclosure.html">제휴 공시</a> · <a href="/en/">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/mk.js?v=20260924" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b3d857e23354a79b458004691c28056"}'></script>
+</body>
+</html>
