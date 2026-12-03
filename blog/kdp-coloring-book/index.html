@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KDP 컬러링북 만들기 — 제미나이 그림으로 속지·표지 PDF까지 클로드 스킬 · 미국주부</title>
+<meta name="description" content="책 주제 한 줄이면 클로드가 제목 리서치·제미나이 그림 프롬프트·그림 점검·속지 PDF·표지 PDF·KDP 값 한 장까지. 숨은그림 책도, 제미나이 무료 그림으로도." />
+
+<link rel="canonical" href="https://mikukjubu.com/blog/kdp-coloring-book/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/kdp-coloring-book/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/kdp-coloring-book/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FFF6E8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/mk.css?v=20260924" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+  .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
+  .tldr p{margin:0} .tldr p + p{margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .st{background:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:5px 5px 0 var(--edge)}
+  .st .no{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em;margin:0 0 6px}
+  .st .t{display:block;font-family:var(--disp);font-size:18px;color:var(--plum);margin-bottom:6px}
+  .st p{margin:0;line-height:1.55}
+  .tbl{overflow-x:auto;margin:14px 0 8px}
+  .tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 12px;border-bottom:2px solid var(--edge);text-align:left;font-size:14.5px;vertical-align:top}
+  .tbl th{background:var(--lilac);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .tbl tr:last-child td{border-bottom:0}
+  .need{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .need.must{background:var(--coral);color:var(--ink)} .need.opt{background:var(--cream-2)}
+  .warn{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:20px 24px;margin:16px 0 6px}
+  .warn p{margin:0} .warn p + p{margin-top:8px}
+  figure.shot{margin:24px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff;margin:0}
+  figure.shot.narrow img{max-width:460px;margin:0 auto}
+  figure.shot figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em;text-align:center}
+  .yt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+  .vid{position:relative;aspect-ratio:16/9;margin:20px 0 8px;border:var(--bd) solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);background:#000}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .small{font-size:14.5px;color:var(--ink-soft)}
+  /* 스킬 카드 */
+  .sk{display:grid;grid-template-columns:240px 1fr;gap:20px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;padding:18px;box-shadow:6px 6px 0 var(--edge);margin:22px 0}
+  .mk-article a.sk:not(.pill):not(.pill-line){color:var(--ink);border-bottom:var(--bd) solid var(--edge);transition:transform .16s ease,box-shadow .16s ease}
+  .mk-article a.sk:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0}
+  .sk .lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .sk .lv.free{background:var(--lime)}
+  .sk h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0 0 8px;color:var(--plum)}
+  .sk ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65}
+  .sk .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--coral)}
+  /* 모음 글 — 카드 3열 (2026-12-01 2차) */
+  .page-head.compact{padding-top:26px;padding-bottom:22px}
+  .page-head.compact h1{font-size:clamp(28px,3.6vw,42px)}
+  .skhub{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
+  .skhub .lead1{font-size:15.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .sc{display:flex;flex-direction:column;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+  .sc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:var(--bd) solid var(--edge);margin:0}
+  .sc-b{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+  .sc .lv{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px}
+  .sc .lv.free{background:var(--cream-2)}
+  .sc h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0;color:var(--plum)}
+  .auto{background:var(--lime);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}
+  .auto .ak{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:4px}
+  .auto p{margin:0;font-size:15.5px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12.5px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;background:#fff}
+  .sc .go{margin-top:auto;font-weight:800;color:var(--coral)}
+  .hub-bar{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+  .memnote{background:#fff;border:var(--bd) dashed var(--edge);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.7;margin:20px 0 0}
+  .skhub .srcs{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:18px 0 0;letter-spacing:.03em}
+  @media(max-width:1000px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}.sk{grid-template-columns:1fr}
+    .tbl table{min-width:0}.tbl th,.tbl td{padding:9px 8px;font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}
+    .tbl td:first-child{min-width:92px}.need{font-size:10px;padding:2px 6px}}
+</style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="KDP 컬러링북 만들기 — 제미나이 그림으로 속지·표지 PDF까지 클로드 스킬" />
+<meta property="og:description" content="책 주제 한 줄이면 클로드가 제목 리서치·제미나이 그림 프롬프트·그림 점검·속지 PDF·표지 PDF·KDP 값 한 장까지. 숨은그림 책도, 제미나이 무료 그림으로도." />
+<meta property="og:url" content="https://mikukjubu.com/blog/kdp-coloring-book/" />
+<meta property="og:image" content="https://mikukjubu.com/img/kdp-coloring-book-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/kdp-coloring-book-cover.png" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "KDP 컬러링북 만들기 — 제미나이 그림으로 속지·표지 PDF까지 클로드 스킬", "description": "책 주제 한 줄이면 클로드가 제목 리서치·제미나이 그림 프롬프트·그림 점검·속지 PDF·표지 PDF·KDP 값 한 장까지. 숨은그림 책도, 제미나이 무료 그림으로도.", "image": "https://mikukjubu.com/img/kdp-coloring-book-cover.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "ko", "author": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "publisher": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "mainEntityOfPage": "https://mikukjubu.com/blog/kdp-coloring-book/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "그림을 못 그려도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 그림은 제미나이에서 뽑아요. 클로드가 속지·앞표지 프롬프트를 같은 스타일로 써 드리고, 받은 그림을 크기·흑백 선·회색 음영·잘림까지 점검해서 안 맞는 그림만 고친 프롬프트를 다시 드려요. 이미 가진 그림이 있으면 그 그림으로 바로 책을 만들어도 돼요."}}, {"@type": "Question", "name": "제미나이 무료 계정으로도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 무료 계정 그림은 896×1200 크기라 KDP 기준(300 DPI)보다 작아서, 스킬이 키워서 넣고 원래 몇 DPI였는지 값 한 장에 그대로 적어 드려요. 2026년 12월 3일 무료 계정으로 뽑은 굵은 선 그림은 키워도 계단·번짐 없이 깨끗했어요."}}, {"@type": "Question", "name": "클로드가 KDP에 대신 올려 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 아마존 이용약관에 사람 대신 움직이는 프로그램에 대한 조항이 있어서, KDP 화면에 값을 넣고 Publish를 누르는 건 직접 하셔야 해요. 대신 KDP 화면 순서대로 칸마다 붙여 넣을 값 한 장을 드려요."}}, {"@type": "Question", "name": "숨은그림 찾기 책도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 「숨은그림 찾기 겸용으로 만들어 줘. 그림마다 찾을 물건 8개씩」처럼 말씀하시면 찾을 물건 목록과 정답지까지 넣어요. 정답 좌표는 클로드가 그림을 여러 번 열어 봐야 해서 사용량이 많이 들어요. 10장씩 나눠서 다른 날 이어 하셔도 돼요."}}]}
+</script>
+<!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yx5quzbfyr");
+</script>
+</head>
+<body>
+
+<header class="mk-nav">
+  <div class="wrap mk-nav-in">
+    <a href="/" class="mk-logo" aria-label="미국주부 홈">
+      <span class="mk-tile">M</span>
+      <span>미국주부<small>Mompreneur Diary</small></span>
+    </a>
+    <nav class="mk-menu" id="mkMenu">
+      <a href="/#youtube">영상</a>
+      <a href="/blog/">블로그</a>
+      <a href="/blog/claude-skills/">클로드 스킬</a>
+      <a href="/blog/#game">게임</a>
+      <a href="/tools/">추천 프로그램</a>
+      <a href="/contact/">문의</a>
+      <a href="/en/" class="lang">EN ↗</a>
+    </nav>
+    <div class="mk-nav-right">
+      <a href="/contact/" class="pill pill-coral">1:1 컨설팅 <span class="ar">↗</span></a>
+      <button class="mk-burger" id="mkBurger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag" style="color:var(--coral)">클로드 스킬</span>
+    <h1>아마존 KDP<br />컬러링북 만들기</h1>
+  </div>
+</section>
+
+<main class="mk-article">
+<p class="hand">책 주제 한 줄로 속지 PDF · 표지 PDF · KDP 값 한 장까지</p>
+
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">열정 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-coral" href="https://buy.stripe.com/bJebJ1eCE7V4aK90bR5os03" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $47 한 번 결제 <span class="ar">↗</span></a>
+  <a class="pill pill-white" href="https://www.youtube.com/watch?v=jjMjvhvCjio" target="_blank" rel="noopener">▶ KDP 숨은그림 책 영상 보기</a>
+</div>
+<p class="small">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<p class="small">한 달만 가입하셔도 받은 스킬은 계속 쓰실 수 있어요. 고친 판·새 스킬과 피드백은 멤버십을 유지하실 때 받으실 수 있어요.</p>
+<div class="tldr">
+  <p><b>한 줄 요약.</b> 클로드에 「KDP 컬러링북 만들고 싶어」와 <b>책 주제</b>만 말하면 주제 확인 → 제목 리서치 → 그림 리서치 → 제미나이 그림 프롬프트 → 그림 점검 → 키워드 7칸·설명 → 속지 PDF → 표지 PDF → KDP 화면별 붙여 넣을 값 한 장 → 제출 전 점검까지 순서대로 같이 해 줘요.</p>
+  <p>그림은 <b>제미나이 무료 계정</b>으로도 돼요. 숨은그림 찾기 책도 만들어요. 스킬 파일은 <b>유튜브 멤버십 열정 등급</b> 회원분들께 드려요.</p>
+</div>
+
+<h2>이렇게 말하면 돼요</h2>
+<div class="steps">
+  <div class="st"><p class="no">처음부터</p><span class="t">주제만 정했을 때</span><p>「KDP 컬러링북 만들고 싶어. 아늑한 동물 마을, 성인용, 필명은 Jane Sample」</p></div>
+  <div class="st"><p class="no">그림이 있을 때</p><span class="t">가진 그림으로</span><p>「그림은 이미 있어. 이 그림들로 책 만들어 줘」 — 그림 점검부터 해요.</p></div>
+  <div class="st"><p class="no">올리기 전</p><span class="t">마지막 점검</span><p>지난번 book.json 과 PDF를 같이 올리고 「KDP 올리기 전에 점검해 줘」</p></div>
+</div>
+
+<h2>클로드가 같이 하는 일</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>단계</th><th>클로드가 하는 일</th><th>내가 할 일</th></tr></thead>
+  <tbody>
+    <tr><td>① 주제 확인</td><td>아마존 검색창 캡처로 사람들이 실제로 치는 말과 비슷한 책을 표로 정리</td><td>검색창 캡처 올리기</td></tr>
+    <tr><td>② 제목 리서치</td><td>웹 검색 + 아마존 따옴표 검색으로 같은 제목·비슷한 제목이 있는지 확인</td><td>제목 고르고 「이 제목으로 확정」</td></tr>
+    <tr><td>③ 그림 리서치</td><td>비슷한 책의 그림 느낌·주제·선 굵기·쪽수를 표로 → 내 책 설계</td><td>설계 확인</td></tr>
+    <tr><td>④ 그림 프롬프트</td><td>속지·앞표지 제미나이 프롬프트를 같은 스타일로</td><td>제미나이에서 그림 뽑아 받기</td></tr>
+    <tr><td>⑤ 그림 점검</td><td>크기·흑백 선·회색 음영·비율·잘림 → 안 맞는 그림만 고친 프롬프트</td><td>그 그림만 다시 뽑기</td></tr>
+    <tr><td>⑥ 키워드·설명</td><td>키워드 7칸 · 설명(KDP HTML) · 카테고리 + 어떤 말을 어디서 가져왔는지 표</td><td>—</td></tr>
+    <tr><td>⑦ 속지 PDF</td><td>여백 · 뒷면 빈 쪽 · 색 시험 쪽 (숨은그림이면 찾을 물건 목록·정답지)</td><td>—</td></tr>
+    <tr><td>⑧ 표지 PDF</td><td>앞표지 그림에 제목 글자를 얹고, 쪽수로 책등 두께를 계산해 뒤표지·책등·앞표지 한 장</td><td>가격 고르기</td></tr>
+    <tr><td>⑨ 값 한 장</td><td>KDP 화면 칸 이름 순서대로 붙여 넣을 값 + 인쇄비·한 권당 로열티 계산</td><td>KDP에 직접 붙여 넣기</td></tr>
+    <tr><td>⑩ 제출 전 점검</td><td>파일 크기·쪽수·제목 글자 수·키워드·가격 점검</td><td>Previewer 확인 → Publish</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>직접 돌려 본 결과 — 고슴도치 빵집 컬러링북</h2>
+<p>2026년 12월 3일, 시험용 책 「Hedgehog Hollow Bakery Coloring Book」(성인용 · 8.5×11 in · 필명 Jane Sample)으로 처음부터 값 한 장까지 돌려 봤어요. 그림은 <b>제미나이 무료 계정</b>에서 스킬이 써 준 프롬프트 그대로 뽑았어요.</p>
+<figure class="shot"><img src="/img/kdp-coloring-book-pictures.jpg" alt="제미나이 무료 계정으로 뽑은 고슴도치 빵집 컬러링북 속지 그림 5장 — 빵 굽기, 빵집 카운터, 소풍, 장터, 잠자리" width="1600" height="400" loading="lazy" /><figcaption>제미나이 무료 계정으로 뽑은 속지 그림 5장</figcaption></figure>
+<p>7번 뽑아서(속지 4장 · 다시 뽑기 2장 · 앞표지 1장) 실패는 0번이었고, 그림 안에 글자·간판이 들어간 것도 0장이었어요. 처음 한 장은 선이 가늘고 촘촘하게 나왔는데, 스킬이 알려 준 다시 뽑기 문장 한 줄을 넣었더니 다른 그림과 같은 굵은 선으로 다시 나왔어요.</p>
+<figure class="shot"><img src="/img/kdp-coloring-book-cover-layout.jpg" alt="표지 PDF 확인용 그림 — 왼쪽 뒤표지에 소개 글과 속지 미리보기 3장, 가운데 책등, 오른쪽 앞표지에 제목과 고슴도치 그림" width="1200" height="780" loading="lazy" /><figcaption>표지 PDF 확인용 그림 — 뒤표지 + 책등 + 앞표지 한 장 · 뒤표지 오른쪽 아래 네모는 KDP가 바코드를 넣는 자리</figcaption></figure>
+<div class="tbl">
+<table>
+  <thead><tr><th>시험 책</th><th>결과</th></tr></thead>
+  <tbody>
+    <tr><td>속지 PDF</td><td>24쪽 (시험이라 그림 5장을 두 번씩 넣어 KDP 최소 쪽수 24쪽을 채웠어요)</td></tr>
+    <tr><td>표지 PDF</td><td>17.304 × 11.25 in · 책등 0.0540 in (24쪽 × 0.002252 in)</td></tr>
+    <tr><td>그림 크기</td><td>제미나이 무료 896×1200 → 키워서 넣음 (원래 속지 122 DPI · 앞표지 103 DPI, 값 한 장에 그대로 적혀요)</td></tr>
+    <tr><td>제출 전 점검</td><td>고칠 것 0개 · 확인할 것 4개</td></tr>
+    <tr><td>정가 $8.99 일 때</td><td>인쇄비 $2.84 · 한 권당 로열티 $1.66 (계산값)</td></tr>
+    <tr><td>정가 $9.99 일 때</td><td>한 권당 로열티 $3.15 (계산값 · KDP는 $9.99부터 로열티 60%, 그 아래는 50%)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">로열티는 한 권이 팔렸을 때의 계산값이에요. 책이 얼마나 팔릴지는 알 수 없고, 이 스킬도 약속하지 않아요. KDP 가격 화면에 뜨는 숫자가 정답이에요.</p>
+
+<h2>필요한 것</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>준비물</th><th></th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 Pro 이상</td><td><span class="need must">꼭 필요</span></td><td>미국 기준 월 20달러(1년 결제 시 200달러). 미국주부가 Pro 이상에서 만들고 시험한 스킬이라, 클로드 무료 요금제로는 쓰지 마세요 (<a href="https://support.claude.com/en/articles/8325606" target="_blank" rel="nofollow noopener">클로드 요금제 안내</a>)</td></tr>
+    <tr><td>클로드 데스크톱 앱 또는 claude.ai</td><td><span class="need must">꼭 필요</span></td><td>스킬 파일을 올리는 곳이에요. claude.ai 웹이면 설정(Settings) → Capabilities → <b>Create and edit files</b>를 켜 주세요</td></tr>
+    <tr><td>제미나이 계정</td><td><span class="need must">꼭 필요</span></td><td>그림은 제미나이(gemini.google.com)에서 직접 뽑아요. 무료 계정 그림으로도 책을 끝까지 만들 수 있어요</td></tr>
+    <tr><td>아마존 KDP 계정</td><td><span class="need must">꼭 필요</span></td><td>kdp.amazon.com 가입은 무료예요. KDP 화면 입력과 Publish는 직접 하셔야 해요</td></tr>
+    <tr><td>Claude in Chrome 확장</td><td><span class="need opt">필요 없음</span></td><td>클로드가 아마존·KDP·제미나이 화면을 대신 누르지 않아요. 캡처만 올려 주시면 돼요</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>꼭 알아 두실 것</h2>
+<ul>
+  <li><b>제미나이로 만든 그림은 KDP에 올릴 때 「AI로 만든 그림」이라고 알려야 해요.</b> 값 한 장에 어디서 무엇을 고르는지 적혀 있어요.</li>
+  <li>KDP는 새 책을 <b>형식마다 일주일에 2권</b>까지 만들 수 있고, <b>초안으로 저장만 해도 1권</b>으로 세요. 연습용 초안은 만들지 마세요.</li>
+  <li><b>제목·부제·저자 이름은 출간 72시간 뒤에는 바꿀 수 없어요.</b> 그래서 「이 제목으로 확정」이라고 말씀하시기 전에는 표지와 값 한 장을 만들지 않고, 속지 시험본만 보여 드려요.</li>
+  <li>제미나이 그림 구석에 눈에 보이는 워터마크가 찍힐 수 있어요. 구글 안내로는 한국·인도·베트남에서는 AI Ultra 구독자에게만 끄는 설정이 보여요. 이 스킬은 워터마크를 지워 드리지 않아요 (<a href="https://support.google.com/gemini/answer/17405358" target="_blank" rel="nofollow noopener">구글 안내</a>).</li>
+  <li>심사는 보통 72시간 안이지만, 처음 책을 내는 계정은 6일까지, 활동 책은 KDP 안내로 3~4주까지 걸릴 수 있어요.</li>
+</ul>
+
+<h2>안 되는 것</h2>
+<ul>
+  <li>클로드가 그림을 직접 만들거나 제미나이를 대신 눌러 주지는 않아요. 프롬프트를 써 드리고, 올려 주신 그림을 점검해요.</li>
+  <li>유명 캐릭터·상표·특정 작가의 그림체를 따라 하는 프롬프트는 써 드리지 않아요.</li>
+  <li>검색량 숫자는 알 수 없어요. 아마존 검색창에 뜨는 말은 「사람들이 실제로 치는 말」이지만, 얼마나 많이 치는지는 이 방법으로 알 수 없어요.</li>
+  <li>검정 잉크 종이책(페이퍼백)만 만들어요. 전자책·양장본·컬러 속지는 만들지 않아요. 영어 책(amazon.com) 기준이에요.</li>
+  <li>그림이 많으면 클로드 사용 한도에 걸려 중간에 멈출 수 있어요. 한도가 풀린 뒤 같은 대화에서 「이어서 해 줘」라고 하시면 돼요.</li>
+</ul>
+
+<h2>스킬 받기 (열정 등급)</h2>
+<p>스킬 파일(zip)과 설치 순서, 고슴도치 빵집 책으로 돌려 본 결과는 <b>유튜브 멤버십 열정 등급 자료실</b>에 있어요. 비밀번호는 회원 전용 게시물에 올려 드려요.</p>
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">열정 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-white" href="/blog/claude-skills/">다른 클로드 스킬 보기</a>
+</div>
+<div class="memnote"><b>📌 멤버십 안내</b> 한 달만 가입하셔도 그때 받으신 스킬은 그 뒤에도 계속 쓰실 수 있어요. 다만 클로드나 아마존 규칙이 바뀌면 스킬도 고친 판이 나오고, 새 스킬도 계속 늘어나요. <b>고친 판과 새 스킬을 받으시고, 저한테 피드백·질문을 주고받으시려면 멤버십을 계속 유지해 주셔야 해요.</b></div>
+<div class="yt">
+  <a class="pill pill-coral" href="https://buy.stripe.com/bJebJ1eCE7V4aK90bR5os03" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $47 한 번 결제 <span class="ar">↗</span></a>
+</div>
+<p class="small">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<p class="small">받는 법·올리는 법은 <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>에 있어요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>그림을 못 그려도 되나요?</h3>
+<p>네. 그림은 제미나이에서 뽑아요. 클로드가 속지·앞표지 프롬프트를 같은 스타일로 써 드리고, 받은 그림을 크기·흑백 선·회색 음영·잘림까지 점검해서 안 맞는 그림만 고친 프롬프트를 다시 드려요. 이미 가진 그림이 있으면 그 그림으로 바로 책을 만들어도 돼요.</p>
+<h3>제미나이 무료 계정으로도 되나요?</h3>
+<p>네. 무료 계정 그림은 896×1200 크기라 KDP 기준(300 DPI)보다 작아서, 스킬이 키워서 넣고 원래 몇 DPI였는지 값 한 장에 그대로 적어 드려요. 2026년 12월 3일 무료 계정으로 뽑은 굵은 선 그림은 키워도 계단·번짐 없이 깨끗했어요.</p>
+<h3>클로드가 KDP에 대신 올려 주나요?</h3>
+<p>아니요. 아마존 이용약관에 사람 대신 움직이는 프로그램에 대한 조항이 있어서, KDP 화면에 값을 넣고 Publish를 누르는 건 직접 하셔야 해요. 대신 KDP 화면 순서대로 칸마다 붙여 넣을 값 한 장을 드려요.</p>
+<h3>숨은그림 찾기 책도 되나요?</h3>
+<p>네. 「숨은그림 찾기 겸용으로 만들어 줘. 그림마다 찾을 물건 8개씩」처럼 말씀하시면 찾을 물건 목록과 정답지까지 넣어요. 정답 좌표는 클로드가 그림을 여러 번 열어 봐야 해서 사용량이 많이 들어요. 10장씩 나눠서 다른 날 이어 하셔도 돼요.</p>
+
+<h2>출처</h2>
+<p><a href="https://kdp.amazon.com/en_US/help/topic/G201953020" target="_blank" rel="nofollow noopener">KDP 「종이책 표지 만들기」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G201857950" target="_blank" rel="nofollow noopener">KDP 「종이책 속지 형식」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G201834330" target="_blank" rel="nofollow noopener">KDP 「종이책 로열티」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G201834340" target="_blank" rel="nofollow noopener">KDP 「인쇄비」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G202172740" target="_blank" rel="nofollow noopener">KDP 「일주일에 만들 수 있는 책 수」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G200672390" target="_blank" rel="nofollow noopener">KDP 「콘텐츠 가이드라인(AI 고지)」</a> ·
+<a href="https://kdp.amazon.com/en_US/help/topic/G200736410" target="_blank" rel="nofollow noopener">KDP 「출간 뒤 바꿀 수 있는 것」</a> ·
+<a href="https://support.google.com/gemini/answer/17405358" target="_blank" rel="nofollow noopener">구글 「제미나이 워터마크」</a> ·
+<a href="https://support.claude.com/en/articles/8325606" target="_blank" rel="nofollow noopener">클로드 요금제 안내</a> · 미국주부 직접 테스트(2026년 12월 3일 고슴도치 빵집 컬러링북)</p>
+<p class="updated">2026년 12월 3일 기준 · KDP 규칙·요금은 바뀔 수 있어요 · 협찬 아님</p>
+
+<a href="/blog/claude-skills/" class="back">← 클로드 스킬 모음으로</a>
+</main>
+
+<footer class="mk-ft">
+  <div class="wrap">
+    <div class="mk-ft-top">
+      <div class="mk-ft-brand">
+        <a href="/" class="mk-logo"><span class="mk-tile">M</span><span>미국주부<small>Mompreneur Diary</small></span></a>
+        <p>미국에서 1인 사업하는 한국 주부. 온라인 마케팅 · 드랍쉬핑 · 온라인 셀러 컨설팅.</p>
+      </div>
+      <div class="mk-ft-col">
+        <h5>둘러보기</h5>
+        <a href="/#youtube">영상</a>
+        <a href="/blog/">블로그</a>
+        <a href="/blog/claude-skills/">클로드 스킬</a>
+        <a href="/blog/#game">게임</a>
+        <a href="/tools/">추천 프로그램</a>
+        <a href="/contact/">문의</a>
+      </div>
+      <div class="mk-ft-col">
+        <h5>커뮤니티 · 연결</h5>
+        <a href="https://www.youtube.com/@mikukjubu" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+        <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 →</a>
+        <a href="https://discord.gg/HgDDT2C6rs" target="_blank" rel="noopener">Discord 커뮤니티 →</a>
+        <a href="https://www.instagram.com/mikukjubu/" target="_blank" rel="noopener">인스타그램 @mikukjubu →</a>
+      </div>
+    </div>
+    <div class="mk-ft-bot">
+      <span>© 2026 미국주부 · Mompreneur Diary. All rights reserved.</span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/disclosure.html">제휴 공시</a> · <a href="/en/">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/mk.js?v=20260924" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b3d857e23354a79b458004691c28056"}'></script>
+</body>
+</html>
