@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .pill .ar{display:inline-block;transition:transform .16s ease}
 .pill:hover .ar{transform:translate(3px,-3px)}
 .pill:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
-.pill-coral{background:var(--coral);color:var(--white);box-shadow:4px 4px 0 var(--edge)}
+.pill-coral{background:var(--coral);color:var(--ink);box-shadow:4px 4px 0 var(--edge)}
 .pill-lime{background:var(--lime);color:var(--ink);box-shadow:4px 4px 0 var(--edge)}
 .pill-white{background:var(--white);color:var(--ink);box-shadow:4px 4px 0 var(--edge)}
 .pill-plum{background:var(--plum);color:var(--cream);box-shadow:4px 4px 0 var(--edge)}
