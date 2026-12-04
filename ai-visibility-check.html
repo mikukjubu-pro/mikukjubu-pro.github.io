@@ -127,9 +127,9 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <h2>먼저, 규칙 3가지</h2>
 <div class="rules">
-  <div class="rule"><p class="no">RULE 1</p><span class="t">내 이름은 빼고 묻기</span><p>"○○빵집 알아?"라고 물으면 AI가 검색해서 뭐든 찾아옵니다. 노출 여부는 <b>손님이 할 질문</b>으로만 봅니다.</p></div>
+  <div class="rule"><p class="no">RULE 1</p><span class="t">내 이름은 빼고 묻기</span><p>"○○빵집 알아?"라고 물으면 AI가 검색해서 뭐든 찾아옵니다. 노출 여부는 <b>사람들이 할 질문</b>으로만 봅니다.</p></div>
   <div class="rule"><p class="no">RULE 2</p><span class="t">3번 돌리기</span><p>AI 답은 물을 때마다 바뀝니다. 한 번 결과로 판단하지 말고 <b>3번 중 몇 번 나왔나</b>로 봅니다.</p></div>
-  <div class="rule"><p class="no">RULE 3</p><span class="t">나를 모르는 상태로</span><p>평소 쓰던 채팅은 AI가 나를 기억합니다. <b>임시 채팅 + 개인화 끄기</b>로 처음 보는 손님처럼 묻습니다.</p></div>
+  <div class="rule"><p class="no">RULE 3</p><span class="t">나를 모르는 상태로</span><p>평소 쓰던 채팅은 AI가 나를 기억합니다. <b>임시 채팅 + 개인화 끄기</b>로 처음 보는 사람처럼 묻습니다.</p></div>
 </div>
 
 <h2>직접 테스트해 보니</h2>
@@ -161,7 +161,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <h2>복붙 프롬프트</h2>
 <p>①이 가장 중요합니다. 시간이 없으면 ①만 3번 돌려도 됩니다.</p>
 
-<div class="pr"><div class="pr-bar"><span>① 손님 질문으로 노출 확인</span><button class="pill pill-white cp" type="button">복사</button></div>
+<div class="pr"><div class="pr-bar"><span>① 사람들 질문으로 노출 확인</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre><span class="ph">[내 지역]</span>에서 <span class="ph">[내 분야]</span> 찾고 있어. 웹에서 검색해서 추천할 곳 5곳을 알려줘.
 각 추천마다 이름, 웹사이트 주소, 추천 이유 한 줄, 참고한 출처 링크를 적어줘.</pre>
 <p class="note">예: [서울 성수동]에서 [베이글 맛집] / [부산 해운대]에서 [반려견 동반 카페]. 내 이름은 넣지 않습니다.</p></div>
@@ -170,10 +170,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <pre><span class="ph">[내 블로그 주제]</span>에 대해 초보자가 믿고 볼 만한 블로그나 웹사이트 5곳을 웹에서 찾아서 알려줘.
 각각 주소와 추천 이유 한 줄, 참고한 출처 링크를 적어줘.</pre></div>
 
-<div class="pr"><div class="pr-bar"><span>② 손님 질문 넓히기</span><button class="pill pill-white cp" type="button">복사</button></div>
+<div class="pr"><div class="pr-bar"><span>② 사람들 질문 넓히기</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre><span class="ph">[내 분야]</span>를 찾는 사람이 AI에게 실제로 물어볼 만한 질문을 10개 만들어줘.
 "추천", "비교", "가격", "초보", "근처" 같은 여러 상황을 섞어줘.</pre>
-<p class="note">나온 질문 중 3개를 골라 ①처럼 각각 새 임시 채팅에서 돌립니다. 손님마다 묻는 말이 다르니까요.</p></div>
+<p class="note">나온 질문 중 3개를 골라 ①처럼 각각 새 임시 채팅에서 돌립니다. 사람마다 묻는 말이 다르니까요.</p></div>
 
 <div class="pr"><div class="pr-bar"><span>③ AI가 나를 제대로 아는지</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre><span class="ph">[내 사이트 주소]</span>에 대해 웹에서 찾아보고 알려줘.
@@ -202,7 +202,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <details class="more">
   <summary>클로드용 압축 버전 (무료 사용량 아끼기) ▾</summary>
   <p>클로드 무료는 사용량이 5시간마다 초기화되고 검색이 사용량을 씁니다. 질문을 두 개로 줄인 버전입니다.</p>
-  <div class="pr"><div class="pr-bar"><span>클로드 ① 손님 질문</span><button class="pill pill-white cp" type="button">복사</button></div>
+  <div class="pr"><div class="pr-bar"><span>클로드 ① 사람들 질문</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre>웹 검색을 써서 답해줘. <span class="ph">[내 지역]</span>에서 <span class="ph">[내 분야]</span>를 찾는 사람에게 추천할 곳 5곳을 골라줘.
 각각 이름, 주소, 추천 이유 한 줄, 근거가 된 출처를 달아줘.
 검색으로 확인하지 못한 곳은 넣지 말아줘.</pre></div>
@@ -216,7 +216,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </details>
 
 <details class="more">
-  <summary>English version (미국 손님 기준으로 볼 때) ▾</summary>
+  <summary>English version (미국 사람 기준으로 볼 때) ▾</summary>
   <div class="pr"><div class="pr-bar"><span>① Customer question</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre>I'm looking for <span class="ph">[type of business]</span> in <span class="ph">[city]</span>. Search the web and recommend 5 options.
 For each one, give the name, website, a one-line reason, and the source link you used.</pre></div>
@@ -232,19 +232,19 @@ For each one, give the name, website, a one-line reason, and the source link you
 제목, 한 줄 요약, 장점 2개, 아쉬운 점 1개, 참고한 링크를 넣어줘. 찾지 못한 정보는 지어내지 말아줘.</pre></div>
 
 <div class="pr pr-fun"><div class="pr-bar"><span>💘 AI 소개팅 — 3명 안에 내가 있나</span><button class="pill pill-white cp" type="button">복사</button></div>
-<pre>너는 소개팅 주선자야. "<span class="ph">[손님이 할 질문]</span>"을 하는 사람에게 어울리는 <span class="ph">[내 분야]</span> 상대를 웹에서 3곳 찾아서 소개해줘.
+<pre>너는 소개팅 주선자야. "<span class="ph">[사람들이 할 질문]</span>"을 하는 사람에게 어울리는 <span class="ph">[내 분야]</span> 상대를 웹에서 3곳 찾아서 소개해줘.
 각 후보의 매력 포인트, 주소, 출처 링크를 달아줘.</pre>
 <p class="note">3곳 안에 내가 없으면 "왜 나는 소개 안 해 줬어?"로 이어서 물어보세요(⑥과 같은 효과).</p></div>
 
-<div class="pr pr-fun"><div class="pr-bar"><span>🔥 쓴소리 모드 — 처음 온 손님 눈으로</span><button class="pill pill-white cp" type="button">복사</button></div>
-<pre><span class="ph">[내 사이트 주소]</span>를 웹에서 보고, 처음 온 손님 입장에서 솔직하게 놀려줘.
+<div class="pr pr-fun"><div class="pr-bar"><span>🔥 쓴소리 모드 — 처음 온 방문자 눈으로</span><button class="pill pill-white cp" type="button">복사</button></div>
+<pre><span class="ph">[내 사이트 주소]</span>를 웹에서 보고, 처음 온 방문자 입장에서 솔직하게 놀려줘.
 단, 웃기되 구체적으로: 헷갈리는 점, 찾기 어려운 정보, 경쟁 사이트보다 약한 점을 짚어줘. 마지막엔 고칠 점 3개로 정리해줘.</pre></div>
 
 <div class="pr pr-fun"><div class="pr-bar"><span>🌸 칭찬 모드 — 내 강점 찾기</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre><span class="ph">[내 사이트 주소]</span>를 웹에서 보고 이 곳의 진짜 강점 3가지를 찾아줘.
 그리고 그 강점이 AI 답변에 더 잘 인용되려면 사이트 어디에 어떻게 써두면 좋을지 알려줘.</pre></div>
 
-<div class="pr pr-fun"><div class="pr-bar"><span>🕵️ 미스터리 손님 — AI는 어떻게 검색하나</span><button class="pill pill-white cp" type="button">복사</button></div>
+<div class="pr pr-fun"><div class="pr-bar"><span>🕵️ 미스터리 방문자 — AI는 어떻게 검색하나</span><button class="pill pill-white cp" type="button">복사</button></div>
 <pre>너는 <span class="ph">[내 지역]</span>에 막 이사 온 사람이야. <span class="ph">[내 분야]</span>를 찾으려고 인터넷을 뒤지는 과정을 그대로 보여줘.
 어떤 검색을 하고, 어떤 사이트를 열고, 최종적으로 어디를 고르는지 단계별로 적고 링크를 달아줘.</pre></div>
 
