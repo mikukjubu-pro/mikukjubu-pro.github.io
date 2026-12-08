@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>지금은 닫아 둔 페이지예요 · 미국주부</title>
-<meta name="robots" content="noindex" />
+<title>클로드로 아마존 리스팅 만들기 — 상품 번호 하나로 붙여 넣을 값까지 · 미국주부</title>
+<meta name="description" content="상품 번호만 주면 클로드가 검색어 조사·리뷰 확인·제목과 특징 쓰기·규칙 검사까지. 복사 버튼이 있는 값 한 장을 아마존에 직접 붙이면 돼요." />
 
+<link rel="canonical" href="https://mikukjubu.com/blog/claude-amazon-listing/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/claude-amazon-listing/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/claude-amazon-listing/" />
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -18,11 +21,65 @@
 <script>document.documentElement.classList.add('js');</script>
 <style>
   .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
   .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+
+  /* 요약 박스 */
   .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
   .tldr p{margin:0}
   .tldr p + p{margin-top:8px}
+
+  
+
+  /* 3단계 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .st{background:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:5px 5px 0 var(--edge)}
+  .st .no{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em;margin:0 0 6px}
+  .st .t{display:block;font-family:var(--disp);font-size:18px;color:var(--plum);margin-bottom:6px}
+  .st p{margin:0;line-height:1.55}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* 테스트 표 */
+  .tbl{overflow-x:auto;margin:14px 0 8px}
+  .tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 12px;border-bottom:2px solid var(--edge);text-align:left;font-size:14.5px}
+  .tbl th{background:var(--lilac);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .tbl tr:last-child td{border-bottom:0}
+  @media(max-width:760px){.tbl table{min-width:0}.tbl th,.tbl td{padding:9px 8px;font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}}
+  .bad{color:#B3261E;font-weight:800}
+  .ok{color:#1C7A45;font-weight:800}
+
+  .warn{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:20px 24px;margin:16px 0 6px}
+  .warn p{margin:0}
+  .warn p + p{margin-top:8px}
+
+  figure.shot{margin:18px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff}
+  figure.shot figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em}
+
+  .yt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+  .cols{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .cols code{font-family:var(--mono);font-size:12.5px;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:5px 12px;color:var(--ink)}
 </style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="클로드로 아마존 리스팅 만들기 — 상품 번호 하나로 붙여 넣을 값까지" />
+<meta property="og:description" content="상품 번호만 주면 클로드가 검색어 조사·리뷰 확인·제목과 특징 쓰기·규칙 검사까지. 복사 버튼이 있는 값 한 장을 아마존에 직접 붙이면 돼요." />
+<meta property="og:url" content="https://mikukjubu.com/blog/claude-amazon-listing/" />
+<meta property="og:image" content="https://mikukjubu.com/img/claude-amazon-listing-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/claude-amazon-listing-cover.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"클로드로 아마존 리스팅 만들기 — 상품 번호 하나로 붙여 넣을 값까지",
+ "description":"상품 번호만 주면 클로드가 검색어 조사·리뷰 확인·제목과 특징 쓰기·규칙 검사까지. 복사 버튼이 있는 값 한 장을 아마존에 직접 붙이면 돼요.",
+ "image":"https://mikukjubu.com/img/claude-amazon-listing-cover.png",
+ "datePublished":"2026-10-21","dateModified":"2026-12-08",
+ "inLanguage":"ko",
+ "author":{"@type":"Person","name":"미국주부","url":"https://mikukjubu.com/"},
+ "publisher":{"@type":"Person","name":"미국주부","url":"https://mikukjubu.com/"},
+ "mainEntityOfPage":"https://mikukjubu.com/blog/claude-amazon-listing/"}
+</script>
 <!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
 <script>
 (function(c,l,a,r,i,t,y){
@@ -58,16 +115,95 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <section class="page-head">
   <div class="wrap">
-    <h1>지금은 닫아 둔<br />페이지예요</h1>
+    <span class="tag" style="color:var(--coral)">클로드 스킬</span>
+    <h1>클로드로<br />아마존 리스팅 만들기</h1>
   </div>
 </section>
 
 <main class="mk-article">
-<div class="tldr">
-  <p>아마존 리스팅 스킬은 고치는 중이라 잠시 닫아 두었어요.</p>
-  <p>이미 구매하신 분은 <a href="mailto:hello@mikukjubu.com">hello@mikukjubu.com</a> 으로 편하게 메일 주세요.</p>
+<p class="hand">상품 번호 하나 → 붙여 넣을 값 한 장</p>
+
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 <span class="ar">↗</span></a>
+  <a class="pill pill-coral" href="https://buy.stripe.com/00w6oHgKMdfo3hHaQv5os02" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $37 한 번 결제 <span class="ar">↗</span></a>
 </div>
-<a href="/blog/claude-skills/" class="back">다른 클로드 스킬 보기 →</a>
+<p style="font-size:14.5px;color:var(--ink-soft)">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<div class="tldr">
+  <p><b>한 줄 요약.</b> 클로드에 <b>아마존 상품 번호</b>만 주면 검색어를 찾고, 구매자 리뷰를 보고, 제목·하이라이트·특징·검색어 칸을 새로 써 줘요. 아마존 규칙 검사까지 하고 <b>복사 버튼이 있는 값 한 장</b>으로 드려요. 버튼을 누르면서 아마존에 직접 붙이시면 돼요.</p>
+  <p><b>아마존에 아직 없는 상품</b>이면 상품 설명이나 사진을 주고 「새 리스팅 만들어 줘」라고 하시면 돼요.</p>
+</div>
+<div class="warn">
+  <p><b>📌 2026년 12월 8일, 이 스킬의 방식을 바꿨어요</b></p>
+  <p><b>2026년 12월 5일부터 클로드로 아마존 상품 페이지(amazon.com)를 열 수 없어요.</b> 아마존도 AI가 들어오는 걸 막기 시작했어요. 2026년 8월 14일에 <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM" target="_blank" rel="nofollow noopener">이용약관</a>을 고쳐서 AI가 지켜야 할 조건을 넣었고, 11월에는 AI 브라우저에 「접근 제한」 화면이 뜨는 것도 직접 봤어요.</p>
+  <p>AI로 아마존에 들어가면 <b>쓰시는 분의 판매 계정에 문제가 생길 수도 있어서</b>, 클로드가 아마존에 들어가지 않고 <b>DataForSEO에서 정보를 가져오는 방식</b>으로 바꿨어요. 글은 복사해서 직접 붙이시면 돼요.</p>
+  <p><b>알렉사도 써 보고 싶으시면</b> 클로드에게 「알렉사를 쓰고 싶어」라고 말씀해 주세요. 알렉사는 리뷰를 읽고 정말 많은 걸 알려 줘요. 클로드가 드리는 질문을 <b>그대로 복사해서</b> 아마존 알렉사에게 직접 붙여 넣으시면 돼요.</p>
+</div>
+
+<h2>따라 하실 건 딱 세 단계</h2>
+<div class="steps">
+  <div class="st"><p class="no">STEP 1</p><span class="t">스킬 파일 올리기</span><p>클로드 왼쪽 Plugins › 오른쪽 위 「Add → Upload plugin」을 누르고 zip 파일 하나만 끌어다 놓으면 끝이에요(그림으로 보기: <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>). 처음 한 번만 해요.</p></div>
+  <div class="st"><p class="no">STEP 2</p><span class="t">한 줄 쓰기</span><p>「상품 번호 + 리스팅 고쳐 줘」라고 써요. 새 상품이면 「새 리스팅 만들어 줘」 + 상품 설명이나 사진이에요.</p></div>
+  <div class="st"><p class="no">STEP 3</p><span class="t">복사해서 붙이기</span><p>값 한 장을 열고, 복사 버튼을 누르면서 아마존 화면 순서대로 붙여요.</p></div>
+</div>
+<figure class="shot"><img src="/img/claude-amazon-listing-sheet.png" alt="붙여 넣을 값 한 장 — 칸마다 복사 버튼이 있는 화면" loading="lazy" /><figcaption>붙여 넣을 값 한 장 (시험으로 만든 마크라메 화분걸이 새 리스팅)</figcaption></figure>
+
+<h2>클로드가 하는 일</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>단계</th><th>하는 일</th></tr></thead>
+  <tbody>
+    <tr><td>① 상품 읽기</td><td>지금 제목·특징·카테고리와 비슷한 경쟁 상품을 가져와요</td></tr>
+    <tr><td>② 검색어 찾기</td><td>경쟁 상품이 걸린 검색어, 사람들이 같이 치는 말, 아마존 월 검색량</td></tr>
+    <tr><td>③ 구매자 리뷰 보기</td><td>주제마다 좋다·나쁘다고 말한 사람 수(아마존에 리뷰 요약이 있는 상품만요)</td></tr>
+    <tr><td>④ 글쓰기</td><td>제목·하이라이트·특징 5개·검색어 칸을 처음부터 새로 써요. 넣은 검색어가 어디서 나왔는지 표로 보여 드려요</td></tr>
+    <tr><td>⑤ 규칙 검사</td><td>글자 수, 금지 표현, 남의 브랜드 이름, 겹치는 낱말을 검사해요</td></tr>
+    <tr><td>⑥ 값 한 장</td><td>아마존 화면 순서대로 복사 버튼이 있는 한 장</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>필요한 것</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>준비물</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 요금제</td><td>Pro 이상</td></tr>
+    <tr><td>DataForSEO 계정</td><td>검색 데이터를 쓴 만큼만 돈을 내고 가져오는 곳이에요. 처음 충전은 <b>최소 50달러</b>이고 남은 돈은 없어지지 않아요(<a href="https://dataforseo.com/help-center/minimum-payment" target="_blank" rel="nofollow noopener">DataForSEO 안내</a>). 상품 하나에 <b>약 7센트</b>예요. 없으면 캡처 몇 장으로도 되는데, 검색량 숫자와 리뷰 요약이 빠져요</td></tr>
+    <tr><td>아마존 미국 셀러 계정</td><td>붙여 넣을 때 써요. 개인 요금제도, 브랜드 등록이 없어도 돼요</td></tr>
+    <tr><td>크롬 확장(Claude in Chrome)</td><td>필요 없어요</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>아마존에 없는 상품은 새 리스팅으로</h2>
+<ul>
+  <li>상품 설명이나 사진만 주시면 상품 설명까지 새로 써 드려요. 모르는 값(가격·수량 등)은 「직접 넣기」 칸으로 남겨 둬요.</li>
+  <li>같은 상품이 이미 아마존에 있는지 먼저 봐요. 같은 상품 페이지를 또 만들면 규정 위반이라 그때는 알려 드려요.</li>
+  <li>바코드(UPC)가 없으면 <b>바코드 면제</b>로 올리는 순서를 알려 드려요(<a href="https://sellercentral.amazon.com/help/hub/reference/external/G200426310?locale=ko-KR" target="_blank" rel="nofollow noopener">셀러센트럴 「상품 ID 없이 등록하기」</a>).</li>
+</ul>
+
+<h2>꼭 알아 두실 것</h2>
+<ul>
+  <li>순위나 판매를 약속하지 않아요. 순위는 클릭·판매·리뷰·가격이 정해요.</li>
+  <li>내 브랜드가 아닌 상품이면 검색어 칸만 고쳐 드려요.</li>
+  <li>색·크기를 묶는 옵션 상품은 셀러센트럴에서 직접 묶으셔야 해요. 미국 아마존만 돼요.</li>
+  <li><b>리뷰를 부탁하거나 리뷰 대가를 약속하는 문구는 넣지 않아요.</b> 아마존 정책 위반이에요(<a href="https://sellercentral.amazon.com/help/hub/reference/external/GYRKB5RU3FS5TURN?locale=ko-KR" target="_blank" rel="nofollow noopener">셀러센트럴 「고객 상품 리뷰 정책」</a>).</li>
+</ul>
+
+<h2>스킬 파일 받기</h2>
+<p>스킬 파일(zip)은 <b>미국주부 멤버십 성공신화 등급부터</b> 받으실 수 있어요. 비밀번호는 유튜브 멤버십 게시물에 있어요.</p>
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 <span class="ar">↗</span></a>
+  <a class="pill pill-coral" href="https://buy.stripe.com/00w6oHgKMdfo3hHaQv5os02" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $37 한 번 결제 <span class="ar">↗</span></a>
+</div>
+<p style="font-size:14.5px;color:var(--ink-soft)">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<p>이미 회원이시면 <a href="https://mikukjubu-report.github.io/2026-10-21.html" target="_blank" rel="noopener">멤버십 자료 페이지</a>(비밀번호 필요)에서 바로 받으세요. 다른 스킬은 <a href="/blog/claude-skills/">클로드 스킬 모음</a>에 있어요.</p>
+
+<h2>출처</h2>
+<p><a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM" target="_blank" rel="nofollow noopener">아마존 「이용약관」</a> · <a href="https://sellercentral.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC?locale=ko-KR" target="_blank" rel="nofollow noopener">셀러센트럴 「상품 이름 요건」</a> · <a href="https://sellercentral.amazon.com/help/hub/reference/external/GS83KH2MA7HM69PH" target="_blank" rel="nofollow noopener">Agent Policy</a> · <a href="https://dataforseo.com/help-center/minimum-payment" target="_blank" rel="nofollow noopener">DataForSEO 「최소 결제 금액」</a> · 미국주부 직접 테스트(2026년 12월 8일)</p>
+<p class="updated">2026년 12월 8일 기준 · 요금·규칙은 바뀔 수 있어요 · 협찬 아님</p>
+
+<a href="/blog/claude-skills/" class="back">← 클로드 스킬 모음으로</a>
 </main>
 
 <footer class="mk-ft">
