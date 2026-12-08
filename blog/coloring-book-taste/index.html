@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>무료 맛보기 클로드 스킬 — 말 한 줄로 컬러링북 PDF 만들기 · 미국주부</title>
+<meta name="description" content="「강아지 컬러링북 만들어 줘」 한 줄이면 클로드가 제목 3개와 그림 문장 5개를 써 주고, 그림 5장을 올리면 컬러링북 PDF가 나와요. 맛보기 스킬은 무료예요." />
+
+<link rel="canonical" href="https://mikukjubu.com/blog/coloring-book-taste/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/coloring-book-taste/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/coloring-book-taste/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FFF6E8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/mk.css?v=20260924" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+  .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
+  .tldr p{margin:0} .tldr p + p{margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .st{background:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:5px 5px 0 var(--edge)}
+  .st .no{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em;margin:0 0 6px}
+  .st .t{display:block;font-family:var(--disp);font-size:18px;color:var(--plum);margin-bottom:6px}
+  .st p{margin:0;line-height:1.55}
+  .tbl{overflow-x:auto;margin:14px 0 8px}
+  .tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 12px;border-bottom:2px solid var(--edge);text-align:left;font-size:14.5px;vertical-align:top}
+  .tbl th{background:var(--lilac);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .tbl tr:last-child td{border-bottom:0}
+  .need{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .need.must{background:var(--coral);color:var(--ink)} .need.opt{background:var(--cream-2)}
+  .warn{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:20px 24px;margin:16px 0 6px}
+  .warn p{margin:0} .warn p + p{margin-top:8px}
+  figure.shot{margin:24px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff;margin:0}
+  figure.shot.narrow img{max-width:460px;margin:0 auto}
+  figure.shot figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em;text-align:center}
+  .yt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+  .vid{position:relative;aspect-ratio:16/9;margin:20px 0 8px;border:var(--bd) solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);background:#000}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .small{font-size:14.5px;color:var(--ink-soft)}
+  /* 스킬 카드 */
+  .sk{display:grid;grid-template-columns:240px 1fr;gap:20px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;padding:18px;box-shadow:6px 6px 0 var(--edge);margin:22px 0}
+  .mk-article a.sk:not(.pill):not(.pill-line){color:var(--ink);border-bottom:var(--bd) solid var(--edge);transition:transform .16s ease,box-shadow .16s ease}
+  .mk-article a.sk:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0}
+  .sk .lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .sk .lv.free{background:var(--lime)}
+  .sk h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0 0 8px;color:var(--plum)}
+  .sk ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65}
+  .sk .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--coral)}
+  /* 모음 글 — 카드 3열 (2026-12-01 2차) */
+  .page-head.compact{padding-top:26px;padding-bottom:22px}
+  .page-head.compact h1{font-size:clamp(28px,3.6vw,42px)}
+  .skhub{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
+  .skhub .lead1{font-size:15.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .sc{display:flex;flex-direction:column;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+  .sc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:var(--bd) solid var(--edge);margin:0}
+  .sc-b{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+  .sc .lv{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px}
+  .sc .lv.free{background:var(--cream-2)}
+  .sc h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0;color:var(--plum)}
+  .auto{background:var(--lime);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}
+  .auto .ak{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:4px}
+  .auto p{margin:0;font-size:15.5px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12.5px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;background:#fff}
+  .sc .go{margin-top:auto;font-weight:800;color:var(--coral)}
+  .hub-bar{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+  .memnote{background:#fff;border:var(--bd) dashed var(--edge);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.7;margin:20px 0 0}
+  .skhub .srcs{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:18px 0 0;letter-spacing:.03em}
+  @media(max-width:1000px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}.sk{grid-template-columns:1fr}
+    .tbl table{min-width:0}.tbl th,.tbl td{padding:9px 8px;font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}
+    .tbl td:first-child{min-width:92px}.need{font-size:10px;padding:2px 6px}}
+</style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="무료 맛보기 클로드 스킬 — 말 한 줄로 컬러링북 PDF 만들기" />
+<meta property="og:description" content="「강아지 컬러링북 만들어 줘」 한 줄이면 클로드가 제목 3개와 그림 문장 5개를 써 주고, 그림 5장을 올리면 컬러링북 PDF가 나와요. 맛보기 스킬은 무료예요." />
+<meta property="og:url" content="https://mikukjubu.com/blog/coloring-book-taste/" />
+<meta property="og:image" content="https://mikukjubu.com/img/coloring-book-taste-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/coloring-book-taste-cover.png" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "무료 맛보기 클로드 스킬 — 말 한 줄로 컬러링북 PDF 만들기", "description": "「강아지 컬러링북 만들어 줘」 한 줄이면 클로드가 제목 3개와 그림 문장 5개를 써 주고, 그림 5장을 올리면 컬러링북 PDF가 나와요. 맛보기 스킬은 무료예요.", "image": "https://mikukjubu.com/img/coloring-book-taste-cover.png", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "ko", "author": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "publisher": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "mainEntityOfPage": "https://mikukjubu.com/blog/coloring-book-taste/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "클로드 무료 요금제로도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "미국주부는 클로드 유료 요금제에서 시험했어요. 무료 요금제에서는 아직 시험해 보지 않아서, 된다고 말씀드리기 어려워요."}}, {"@type": "Question", "name": "만든 PDF를 아마존 KDP에 바로 올려도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 맛보기로 만드는 PDF는 12쪽이고, KDP 종이책은 24쪽부터예요. 맛보기는 집에서 뽑아 색칠하는 용도로 쓰세요. 책 한 권 분량과 표지까지는 KDP 컬러링북 만들기 스킬이 해요."}}, {"@type": "Question", "name": "휴대폰으로도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "신청은 휴대폰으로 하셔도 돼요. 스킬을 클로드에 올리는 건 PC에서 해 주세요. 메일로도 파일을 보내 드리니까 PC에서 메일을 열면 돼요."}}, {"@type": "Question", "name": "이메일 주소는 어디에 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "맛보기 스킬을 보내 드리고, 새 스킬이나 상품이 나왔을 때 알려 드리는 데만 써요. 메일 맨 아래 「수신거부」를 누르시면 바로 해지돼요."}}]}
+</script>
+<!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yx5quzbfyr");
+</script>
+</head>
+<body>
+
+<header class="mk-nav">
+  <div class="wrap mk-nav-in">
+    <a href="/" class="mk-logo" aria-label="미국주부 홈">
+      <span class="mk-tile">M</span>
+      <span>미국주부<small>Mompreneur Diary</small></span>
+    </a>
+    <nav class="mk-menu" id="mkMenu">
+      <a href="/#youtube">영상</a>
+      <a href="/blog/">블로그</a>
+      <a href="/blog/claude-skills/">클로드 스킬</a>
+      <a href="/blog/coloring-book-taste/">무료 맛보기</a>
+      <a href="/blog/#game">게임</a>
+      <a href="/tools/">추천 프로그램</a>
+      <a href="/contact/">문의</a>
+      <a href="/en/" class="lang">EN ↗</a>
+    </nav>
+    <div class="mk-nav-right">
+      <a href="/contact/" class="pill pill-coral">1:1 컨설팅 <span class="ar">↗</span></a>
+      <button class="mk-burger" id="mkBurger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag" style="color:var(--coral)">무료 맛보기 클로드 스킬</span>
+    <h1>말 한 줄로<br />컬러링북 만들기</h1>
+  </div>
+</section>
+
+<main class="mk-article">
+<link rel="stylesheet" href="/css/taste.css?v=20261208" />
+<p class="hand">「강아지 컬러링북 만들어 줘」 이 한 줄로 시작해요</p>
+
+<div class="tf-box one" id="get">
+  <div>
+    <span class="k">맛보기 스킬 무료</span>
+    <p class="tf-t">이메일만 적으면 바로 받아요</p>
+    <p class="tf-d">신청하시면 이 화면에 다운로드 버튼이 바로 나와요.</p>
+    <form data-taste novalidate>
+      <div class="tf-row">
+        <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소" />
+        <button type="submit" class="pill pill-coral">맛보기 스킬 받기</button>
+      </div>
+      <label class="tf-ck"><input type="checkbox" name="agree" /><span><b>광고성 정보 수신동의</b> — 맛보기 스킬과 미국주부의 새 스킬·상품 소식을 이메일로 받을게요. 언제든 메일 아래 「수신거부」로 해지할 수 있어요. <a href="/privacy.html#free-skill">개인정보 안내</a></span></label>
+      <div class="tf-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+      <p class="tf-err" role="alert"></p>
+    </form>
+    <div class="tf-ok" tabindex="-1" hidden>
+      <b class="big">신청됐어요! 아래 버튼으로 바로 받으세요</b>
+      <a class="pill pill-lime" href="/files/coloring-book-taste-skill.zip" download>스킬 파일 받기 (zip) <span class="ar">↓</span></a>
+      <p class="tf-mail"></p>
+      <p>설치는 PC에서 해요. <a href="/blog/coloring-book-taste/#install"><b><u>설치 방법 보기 →</u></b></a></p>
+    </div>
+  </div>
+</div>
+
+<div class="tldr">
+  <p><b>짧게 말하면.</b> 클로드에 주제 한 줄만 말하면 <b>영어 제목 3개와 그림 문장 5개</b>를 써 줘요. 그 문장을 챗GPT나 제미나이에 붙여 넣어 그림을 받고, 그림 5장을 클로드에 올리면 <b>8.5×11인치 컬러링북 PDF</b>가 나와요.</p>
+</div>
+
+<h2>이렇게 나와요</h2>
+<p>2026년 12월 8일에 이 스킬로 직접 만든 강아지 컬러링북이에요. 그림은 챗GPT에서 뽑았어요.</p>
+<figure class="shot"><img src="/img/coloring-book-taste-pages.jpg" alt="맛보기 스킬로 만든 강아지 컬러링북 — 제목 쪽과 공원 놀이, 거품 목욕, 쿠키 굽기, 잠자는 강아지, 모래성 그림 5장" width="1340" height="1150" loading="lazy" /><figcaption>제목 1쪽 + 그림 5장 · 뒷면은 비워서 모두 12쪽이에요</figcaption></figure>
+<div class="yt">
+  <a class="pill pill-white" href="/files/coloring-book-taste-sample.pdf" target="_blank" rel="noopener">이 PDF 직접 보기 <span class="ar">↗</span></a>
+</div>
+
+<h2>쓰는 법은 3단계예요</h2>
+<h3>1. 클로드에 한 줄 말하세요</h3>
+<p>「강아지 컬러링북 만들어 줘」처럼 주제만 말하면 돼요. 제목 3개와 그림 문장 5개가 바로 나와요.</p>
+<figure class="shot"><img src="/img/coloring-book-taste-prompts.jpg" alt="클로드가 강아지 컬러링북 제목 3개와 그림 문장을 써 준 화면" width="1332" height="672" loading="lazy" /><figcaption>클로드 실제 화면 — 제목 3개와 그림 문장</figcaption></figure>
+<h3>2. 그림 문장을 챗GPT나 제미나이에 붙여 넣으세요</h3>
+<p>한 번에 문장 하나씩이에요. 나온 그림 5장을 컴퓨터에 저장해 주세요.</p>
+<h3>3. 그림 5장을 클로드에 올리고 제목 번호를 말하세요</h3>
+<p>「1번」이라고만 하면 PDF를 만들어 줘요.</p>
+<figure class="shot"><img src="/img/coloring-book-taste-result.jpg" alt="강아지 그림 5장을 올리고 1번이라고 말하자 클로드가 12쪽 컬러링북 PDF를 만들어 준 화면" width="1332" height="883" loading="lazy" /><figcaption>클로드 실제 화면 — 그림 5장을 올리고 「1번」</figcaption></figure>
+
+<h2 id="install" style="scroll-margin-top:90px">설치 방법 — 처음 한 번만 하시면 돼요</h2>
+<h3>1. 스킬 파일을 받아요</h3>
+<p><a href="#get">위에서 신청</a>하시면 zip 파일을 받으실 수 있어요. <b>압축은 풀지 마세요.</b></p>
+<h3>2. PC에서 클로드를 열고 Plugins를 눌러요</h3>
+<p>claude.ai나 클로드 데스크톱 앱 왼쪽에 있어요. 들어가서 오른쪽 위 <b>Add → Upload plugin</b>을 누르세요.</p>
+<figure class="shot narrow"><img src="/img/amazon-product-finder-add-menu.jpg" alt="클로드 Plugins 화면 오른쪽 위 Add 메뉴 — 맨 위 Upload plugin" width="590" height="650" loading="lazy" /><figcaption>Plugins → Add → 맨 위 「Upload plugin」</figcaption></figure>
+<h3>3. zip 파일을 그대로 끌어다 놓아요</h3>
+<figure class="shot"><img src="/img/amazon-product-finder-upload.jpg" alt="Upload a plugin 창 — 스킬 zip 파일을 끌어다 놓는 칸" width="1300" height="722" loading="lazy" /><figcaption>이 칸에 zip 파일을 끌어다 놓으세요</figcaption></figure>
+<h3>4. 새 채팅에서 말해 보세요</h3>
+<p>「강아지 컬러링북 만들어 줘」라고 적으면 시작돼요. 파일을 못 만든다고 나오면 claude.ai 설정(Settings) → Capabilities에서 <b>Create and edit files</b>를 켜 주세요.</p>
+
+<h2>준비물</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>준비물</th><th></th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 계정</td><td><span class="need must">꼭 필요</span></td><td>미국주부는 유료 요금제에서 시험했어요. 무료 요금제에서는 아직 시험해 보지 않았어요</td></tr>
+    <tr><td>챗GPT 또는 제미나이 계정</td><td><span class="need must">꼭 필요</span></td><td>그림을 뽑는 곳이에요</td></tr>
+    <tr><td>PC (윈도우·맥)</td><td><span class="need must">꼭 필요</span></td><td>스킬을 올릴 때 필요해요</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>맛보기와 유료 스킬은 뭐가 달라요?</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th></th><th>맛보기 (무료)</th><th><a href="/blog/kdp-coloring-book/" style="color:var(--plum)">KDP 컬러링북 만들기</a> ($47)</th></tr></thead>
+  <tbody>
+    <tr><td>만드는 것</td><td>그림 5장짜리 작은 PDF</td><td>아마존 KDP에 올릴 책 한 권</td></tr>
+    <tr><td>제목</td><td>영어 제목 3개</td><td>같은 제목이 있는지 확인까지</td></tr>
+    <tr><td>그림</td><td>그림 문장 5개</td><td>책 한 권 그림 프롬프트 + 그림 점검</td></tr>
+    <tr><td>표지</td><td>없음</td><td>뒤표지·책등·앞표지 PDF</td></tr>
+    <tr><td>KDP에 붙여 넣을 값</td><td>없음</td><td>키워드 7칸·설명·가격까지 한 장</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="yt">
+  <a class="pill pill-coral" href="#get">맛보기 스킬 무료로 받기 ↑</a>
+  <a class="pill pill-white" href="/blog/kdp-coloring-book/">KDP 컬러링북 만들기 구경하기 →</a>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<h3>클로드 무료 요금제로도 되나요?</h3>
+<p>미국주부는 클로드 유료 요금제에서 시험했어요. 무료 요금제에서는 아직 시험해 보지 않아서, 된다고 말씀드리기 어려워요.</p>
+<h3>만든 PDF를 아마존 KDP에 바로 올려도 되나요?</h3>
+<p>아니요. 맛보기로 만드는 PDF는 12쪽이고, KDP 종이책은 24쪽부터예요. 맛보기는 집에서 뽑아 색칠하는 용도로 쓰세요. 책 한 권 분량과 표지까지는 KDP 컬러링북 만들기 스킬이 해요.</p>
+<h3>휴대폰으로도 받을 수 있나요?</h3>
+<p>신청은 휴대폰으로 하셔도 돼요. 스킬을 클로드에 올리는 건 PC에서 해 주세요. 메일로도 파일을 보내 드리니까 PC에서 메일을 열면 돼요.</p>
+<h3>이메일 주소는 어디에 쓰나요?</h3>
+<p>맛보기 스킬을 보내 드리고, 새 스킬이나 상품이 나왔을 때 알려 드리는 데만 써요. 메일 맨 아래 「수신거부」를 누르시면 바로 해지돼요.</p>
+
+<p class="updated">2026년 12월 8일 claude.ai 웹에서 직접 시험 · 메뉴 이름은 바뀔 수 있어요 · 협찬 아님</p>
+
+<a href="/blog/claude-skills/" class="back">← 클로드 스킬 모음으로</a>
+<script src="/js/taste.js?v=20261208" defer></script>
+</main>
+
+<footer class="mk-ft">
+  <div class="wrap">
+    <div class="mk-ft-top">
+      <div class="mk-ft-brand">
+        <a href="/" class="mk-logo"><span class="mk-tile">M</span><span>미국주부<small>Mompreneur Diary</small></span></a>
+        <p>미국에서 1인 사업하는 한국 주부. 온라인 마케팅 · 드랍쉬핑 · 온라인 셀러 컨설팅.</p>
+      </div>
+      <div class="mk-ft-col">
+        <h5>둘러보기</h5>
+        <a href="/#youtube">영상</a>
+        <a href="/blog/">블로그</a>
+        <a href="/blog/claude-skills/">클로드 스킬</a>
+        <a href="/blog/coloring-book-taste/">무료 맛보기</a>
+        <a href="/blog/#game">게임</a>
+        <a href="/tools/">추천 프로그램</a>
+        <a href="/contact/">문의</a>
+      </div>
+      <div class="mk-ft-col">
+        <h5>커뮤니티 · 연결</h5>
+        <a href="https://www.youtube.com/@mikukjubu" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+        <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 →</a>
+        <a href="https://discord.gg/HgDDT2C6rs" target="_blank" rel="noopener">Discord 커뮤니티 →</a>
+        <a href="https://www.instagram.com/mikukjubu/" target="_blank" rel="noopener">인스타그램 @mikukjubu →</a>
+      </div>
+    </div>
+    <div class="mk-ft-bot">
+      <span>© 2026 미국주부 · Mompreneur Diary. All rights reserved.</span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/disclosure.html">제휴 공시</a> · <a href="/en/">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/mk.js?v=20260924" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b3d857e23354a79b458004691c28056"}'></script>
+</body>
+</html>

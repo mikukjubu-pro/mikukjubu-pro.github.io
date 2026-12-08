@@ -1,0 +1,27 @@
+/* 맛보기 스킬 신청 칸 (2026-12-08) — 홈·맛보기 글에서 같이 씀. 동작은 /js/taste.js */
+.tf-bar{display:block;background:var(--lime);border-bottom:var(--bd) solid var(--edge);color:var(--ink);font-weight:800;font-size:15.5px;line-height:1.45;text-align:center;padding:11px 20px}
+.tf-bar u{white-space:nowrap;text-underline-offset:3px;text-decoration-thickness:2px}
+.tf-sec{padding:32px 0 46px;scroll-margin-top:90px}
+.tf-box{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;background:var(--lilac);border:var(--bd) solid var(--edge);border-radius:26px;box-shadow:8px 8px 0 var(--edge);padding:32px 34px;scroll-margin-top:96px}
+.tf-box.one{grid-template-columns:1fr;padding:26px 28px;margin:8px 0 28px}
+.tf-box .k{display:inline-block;font-weight:800;font-size:13.5px;background:var(--lime);border:2px solid var(--edge);border-radius:999px;padding:3px 12px;margin:0 0 12px}
+.tf-box .tf-t{font-family:var(--disp);font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.25;color:var(--plum);margin:0 0 10px;letter-spacing:0}
+.tf-box .tf-d{margin:0 0 18px;font-size:16.5px;line-height:1.65}
+.tf-box img.tf-img{width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;margin:0;background:#fff}
+.tf-row{display:flex;gap:12px;align-items:stretch}
+.tf-row input[type=email]{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 18px;border:var(--bd) solid var(--edge);border-radius:999px;background:#fff;color:var(--ink)}
+.tf-row .pill{white-space:nowrap;justify-content:center;font:inherit;font-weight:800;cursor:pointer;border:var(--bd) solid var(--edge)}
+.tf-row .pill[disabled]{opacity:.6;cursor:default}
+.tf-ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14.5px;line-height:1.6;cursor:pointer}
+.tf-ck input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--plum)}
+.mk-article .tf-ck a:not(.pill):not(.pill-line),.tf-ck a{color:var(--plum);font-weight:700;text-decoration:underline;border-bottom:0}
+.tf-err{margin:12px 0 0;font-weight:800;font-size:15px;color:#A3140A}
+.tf-err:empty{display:none}
+.tf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tf-ok{background:#fff;border:var(--bd) solid var(--edge);border-radius:18px;padding:20px 22px}
+.tf-ok:focus{outline:none}
+.tf-ok b.big{display:block;font-size:20px;margin:0 0 12px}
+.tf-ok p{margin:14px 0 0;font-size:15px;line-height:1.65}
+[hidden].tf-ok,form[hidden]{display:none}
+@media(max-width:820px){.tf-box{grid-template-columns:1fr;gap:22px;padding:26px 20px}.tf-box.one{padding:24px 20px}}
+@media(max-width:560px){.tf-row{flex-direction:column}.tf-bar{font-size:14.5px}.tf-ok .pill{width:100%;justify-content:center}}
