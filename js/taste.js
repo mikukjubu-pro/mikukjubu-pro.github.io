@@ -14,7 +14,7 @@
       if (!agree.checked) return fail('아래 네모 칸에 체크해 주시면 받으실 수 있어요.', agree);
       btn.disabled = true;
       function done(sent) {
-        mail.textContent = sent ? '메일(' + v + ')은 늦게 갈 수 있어요. 파일은 지금 위 버튼으로 받아 두세요.'
+        mail.textContent = sent ? '같은 파일을 ' + v + ' 로도 이메일로 보내 드려요. 몇 분 걸릴 수 있어요. 안 보이면 Gmail 업데이트·프로모션 탭이나 스팸함도 봐 주세요.'
           : '지금은 메일 신청이 안 됐어요. 파일은 위 버튼으로 받아 주세요.';
         if (!sent) ok.querySelector('.big').textContent = '아래 버튼으로 바로 받으세요';
         form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
