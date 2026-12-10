@@ -43,6 +43,14 @@ async function isShort(id) {
   throw new SkipRun(`${id} 가 쇼츠인지 판정하지 못했다`);
 }
 
+// 큰 카드에 쓸 썸네일 — maxresdefault(1280px)가 있으면 그걸, 없으면(옛 영상·SD 업로드) hqdefault(480px).
+// 있는지 몰라도 페이지를 실패시키지는 않는다(못 물으면 hqdefault).
+async function thumb(id) {
+  const max = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  const res = await fetch(max, { method: 'HEAD' }).catch(() => null);
+  return res?.ok ? max : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
 async function run() {
   const xml = await fetchFeed();
 
@@ -52,27 +60,32 @@ async function run() {
     const title = entry.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     if (!id || !title) continue;
     if (await isShort(id)) { console.log(`쇼츠 제외: ${id}`); continue; }
-    videos.push({ id, title: unxml(title).trim() });
+    videos.push({ id, title: unxml(title).trim(), img: await thumb(id) });
     if (videos.length === WANT) break;
   }
   if (videos.length < WANT) throw new SkipRun(`롱폼 ${WANT}개를 못 모았다 (${videos.length}개)`);
 
-  const OPEN = '<div class="vgrid reveal" id="ytGrid">';
+  // 2026-12-09 새 홈 디자인: 영상 칸 = <div class="vlist" id="ytGrid"> (구역 안 6칸 들여쓰기).
+  // 여는 태그는 id="ytGrid" 로 찾고, 닫는 </div> 는 여는 줄과 같은 들여쓰기의 첫 </div> 로 찾는다.
+  const OPEN = /\n([ \t]*)<div[^>]*\bid="ytGrid"[^>]*>/;
   let changed = 0;
 
   for (const { file, altSuffix, more } of PAGES) {
     const html = readFileSync(file, 'utf8');
-    const start = html.indexOf(OPEN);
-    if (start < 0) throw new Error(`${file}: #ytGrid 를 못 찾았다 — 페이지 구조가 바뀌었나?`);
-    const bodyAt = start + OPEN.length;
-    const end = html.indexOf('\n    </div>', bodyAt);        // 4칸 들여쓴 첫 </div> = 그리드 닫힘
+    const m = OPEN.exec(html);
+    if (!m) throw new Error(`${file}: #ytGrid 를 못 찾았다 — 페이지 구조가 바뀌었나?`);
+    const ind = m[1];
+    const bodyAt = m.index + m[0].length;
+    let end = html.indexOf(`\n${ind}</div>`, bodyAt);         // 같은 들여쓰기의 첫 </div> = 그리드 닫힘
     if (end < 0) throw new Error(`${file}: #ytGrid 의 끝을 못 찾았다`);
+    if (html[end - 1] === '\r') end--;                         // CRLF 의 \r 은 닫힘 줄 쪽에 남긴다
 
+    // 첫 카드는 크게(2칸), 나머지 둘은 작게 — 모양은 css/home.css 의 .vcard
     const cards = videos.map(v => `
-      <a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-        <div class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${esc(v.title)}${altSuffix}" loading="lazy" /><span class="vplay"></span></div>
-        <div class="vbody"><span class="vt">${esc(v.title)}</span><span class="vm">${more}</span></div>
-      </a>`).join('');
+${ind}  <a class="vcard rv" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+${ind}    <div class="vthumb"><img src="${v.img}" alt="${esc(v.title)}${altSuffix}" width="800" height="450" loading="lazy" /><span class="vplay"></span></div>
+${ind}    <div class="vbody"><span class="vt">${esc(v.title)}</span><span class="vm">${more}</span></div>
+${ind}  </a>`).join('');
 
     const eol = html.includes('\r\n') ? '\r\n' : '\n';        // 원본 줄바꿈을 그대로 따른다
     const next = html.slice(0, bodyAt) + cards.replaceAll('\n', eol) + html.slice(end);
