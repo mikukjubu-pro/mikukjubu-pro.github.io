@@ -1,6 +1,6 @@
 /* 레이어 스크롤 + 리듬 컷 엔진 v2 (라이브러리 없음)
    [data-scene]           고정 무대 구간. 진행도 p(0~1)를 CSS 변수 --p 로 넣는다.
-   data-cuts=".25,.5,.75" 컷이 바뀌는 진행도. 지금 컷 번호를 data-now 로, [data-cut="1 2"] 요소엔 .on 을 붙인다(뚝 끊기는 전환은 CSS).
+   data-cuts=".25,.5,.75" 컷이 바뀌는 진행도(data-cuts-m = 휴대폰용). 지금 컷 번호를 data-now 로, [data-cut="1 2"] 요소엔 .on 을 붙인다(뚝 끊기는 전환은 CSS).
    [data-fx]              연속 움직임 "x:0,-10; y:0,5; s:1,1.4; o:1,0; r:.2,.8" (x·y = 자기 크기 %, r = 움직일 구간)
    [data-fx-m]            휴대폰(700px 이하)용 움직임
    transform·opacity 만 바꾼다. 「움직임 줄이기」면 아무것도 하지 않는다(html.rm → CSS 가 정지 화면으로). */
@@ -12,7 +12,7 @@
     .map(([k, v]) => [k.trim(), v.split(',').map(Number)]));
   let scenes = [];
   const build = () => scenes = [...document.querySelectorAll('[data-scene]')].map(s => ({
-    s, cuts: (s.dataset.cuts || '').split(',').filter(Boolean).map(Number), now: -1,
+    s, cuts: ((mobile.matches && s.dataset.cutsM) || s.dataset.cuts || '').split(',').filter(Boolean).map(Number), now: -1,
     cutEls: [...s.querySelectorAll('[data-cut]')].map(e => [e, e.dataset.cut.split(' ')]),
     els: [...s.querySelectorAll('[data-fx]')].map(e => ({ e, f: parse((mobile.matches && e.dataset.fxM) || e.dataset.fx) }))
   }));

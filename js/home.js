@@ -8,7 +8,7 @@
 
   // 맛보기 줄: 조금만 내려도 위로 접고 네비만 남김
   let slim = null;
-  const onScroll = () => { const s = scrollY > 40; if (s !== slim) top.classList.toggle('slim', slim = s); };
+  const onScroll = () => { const s = scrollY > 40; if (s !== slim) top.classList.toggle('slim', slim = s); H.classList.toggle('slimtop', s); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // 휴대폰·좁은 화면 메뉴

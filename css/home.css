@@ -367,3 +367,15 @@ html.rm .cap-shot{display:block;width:100%;border:2px solid var(--ink);border-ra
 .tline li > span{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:13px 16px;box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:17px}
 html[lang="en"] .intro h1{font-size:clamp(34px,3.5vw,52px)}
 @media (max-width:700px){html[lang="en"] .intro h1{font-size:28px}html[lang="en"] .hi{margin-bottom:14px}}
+
+/* 휴대폰 첫 화면 (12/10 고침): 실제 휴대폰은 주소창 때문에 화면 키가 664px 안팎이라 그림 칸이 171px 띠로 눌렸다.
+   ① 소개 글은 글 칸 높이를 차지하지 않고 위에 덮었다가 스크롤하면 사라짐(휴대폰은 컷 1이 일찍 = data-cuts-m)
+   ② 위쪽 줄이 접히면 글 칸도 그만큼 위로 ③ 그림은 칸을 꽉 채우고 원래 비율 그대로(빈 띠 없음) */
+@media (max-width:700px){
+  html:not(.rm) .copy{transition:margin-top .3s}
+  html.slimtop:not(.rm) .copy{margin-top:76px}
+  html:not(.rm) .intro{position:absolute;left:-16px;right:-16px;top:-12px;padding:12px 16px 16px;background:var(--cream)}
+  .cap .btns .pill{font-size:12.5px;padding:8px 11px}
+  .view{container-type:size}
+  .frame{height:max(100cqh,56.25cqw)}
+}
