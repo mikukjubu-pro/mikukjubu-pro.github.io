@@ -50,6 +50,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/" />
   </url>
   <url>
+    <loc>https://mikukjubu.com/blog/product-photo-remake/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/product-photo-remake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/product-photo-remake/" />
+  </url>
+  <url>
     <loc>https://mikukjubu.com/blog/coloring-book-taste/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/coloring-book-taste/" />
@@ -69,13 +75,13 @@
   </url>
   <url>
     <loc>https://mikukjubu.com/blog/claude-skills/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/claude-skills/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/claude-skills/" />
   </url>
   <url>
     <loc>https://mikukjubu.com/blog/claude-skills-how-to/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/claude-skills-how-to/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/claude-skills-how-to/" />
   </url>

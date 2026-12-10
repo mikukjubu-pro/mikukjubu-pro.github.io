@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아마존·이베이 상품 사진, AI로 새로 만들 수 있을까? — 상품 사진 리메이크 클로드 스킬 · 미국주부</title>
+<meta name="description" content="리스팅 링크 하나면 클로드가 사진을 전부 받아 챗GPT로 같은 수만큼 새 사진을 만들고 크기·모양까지 검사해요. 반자동·완전 자동, 성공신화 등급부터." />
+
+<link rel="canonical" href="https://mikukjubu.com/blog/product-photo-remake/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/product-photo-remake/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/product-photo-remake/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FFF6E8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/mk.css?v=20260924" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+  .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
+  .tldr p{margin:0} .tldr p + p{margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .st{background:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:5px 5px 0 var(--edge)}
+  .st .no{font-family:var(--mono);font-size:11px;color:var(--coral);letter-spacing:.1em;margin:0 0 6px}
+  .st .t{display:block;font-family:var(--disp);font-size:18px;color:var(--plum);margin-bottom:6px}
+  .st p{margin:0;line-height:1.55}
+  .tbl{overflow-x:auto;margin:14px 0 8px}
+  .tbl table{border-collapse:collapse;width:100%;min-width:520px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 12px;border-bottom:2px solid var(--edge);text-align:left;font-size:14.5px;vertical-align:top}
+  .tbl th{background:var(--lilac);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  .tbl tr:last-child td{border-bottom:0}
+  .need{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .need.must{background:var(--coral);color:var(--ink)} .need.opt{background:var(--cream-2)}
+  .warn{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:20px 24px;margin:16px 0 6px}
+  .warn p{margin:0} .warn p + p{margin-top:8px}
+  figure.shot{margin:24px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff;margin:0}
+  figure.shot.narrow img{max-width:460px;margin:0 auto}
+  figure.shot figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:12px;letter-spacing:.03em;text-align:center}
+  .yt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+  .vid{position:relative;aspect-ratio:16/9;margin:20px 0 8px;border:var(--bd) solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);background:#000}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .small{font-size:14.5px;color:var(--ink-soft)}
+  /* 스킬 카드 */
+  .sk{display:grid;grid-template-columns:240px 1fr;gap:20px;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;padding:18px;box-shadow:6px 6px 0 var(--edge);margin:22px 0}
+  .mk-article a.sk:not(.pill):not(.pill-line){color:var(--ink);border-bottom:var(--bd) solid var(--edge);transition:transform .16s ease,box-shadow .16s ease}
+  .mk-article a.sk:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0}
+  .sk .lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .sk .lv.free{background:var(--lime)}
+  .sk h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0 0 8px;color:var(--plum)}
+  .sk ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65}
+  .sk .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--coral)}
+  /* 모음 글 — 카드 3열 (2026-12-01 2차) */
+  .page-head.compact{padding-top:26px;padding-bottom:22px}
+  .page-head.compact h1{font-size:clamp(28px,3.6vw,42px)}
+  .skhub{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
+  .skhub .lead1{font-size:15.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .sc{display:flex;flex-direction:column;background:var(--cream);border:var(--bd) solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--edge);color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
+  .sc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--edge)}
+  .sc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:var(--bd) solid var(--edge);margin:0}
+  .sc-b{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+  .sc .lv{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--lilac);border:2px solid var(--edge);border-radius:999px;padding:3px 10px}
+  .sc .lv.free{background:var(--cream-2)}
+  .sc h3{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.3;margin:0;color:var(--plum)}
+  .auto{background:var(--lime);border:2px solid var(--edge);border-radius:14px;padding:11px 13px}
+  .auto .ak{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;margin-bottom:4px}
+  .auto p{margin:0;font-size:15.5px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:12.5px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:2px 9px;background:#fff}
+  .sc .go{margin-top:auto;font-weight:800;color:var(--coral)}
+  .hub-bar{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+  .memnote{background:#fff;border:var(--bd) dashed var(--edge);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.7;margin:20px 0 0}
+  .skhub .srcs{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:18px 0 0;letter-spacing:.03em}
+  @media(max-width:1000px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid3{grid-template-columns:1fr}}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}.sk{grid-template-columns:1fr}
+    .tbl table{min-width:0}.tbl th,.tbl td{padding:9px 8px;font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}
+    .tbl td:first-child{min-width:92px}.need{font-size:10px;padding:2px 6px}}
+</style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="아마존·이베이 상품 사진, AI로 새로 만들 수 있을까? — 상품 사진 리메이크 클로드 스킬" />
+<meta property="og:description" content="리스팅 링크 하나면 클로드가 사진을 전부 받아 챗GPT로 같은 수만큼 새 사진을 만들고 크기·모양까지 검사해요. 반자동·완전 자동, 성공신화 등급부터." />
+<meta property="og:url" content="https://mikukjubu.com/blog/product-photo-remake/" />
+<meta property="og:image" content="https://mikukjubu.com/img/product-photo-remake-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/product-photo-remake-cover.png" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "아마존·이베이 상품 사진, AI로 새로 만들 수 있을까? — 상품 사진 리메이크 클로드 스킬", "description": "리스팅 링크 하나면 클로드가 사진을 전부 받아 챗GPT로 같은 수만큼 새 사진을 만들고 크기·모양까지 검사해요. 반자동·완전 자동, 성공신화 등급부터.", "image": "https://mikukjubu.com/img/product-photo-remake-cover.png", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "ko", "author": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "publisher": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "mainEntityOfPage": "https://mikukjubu.com/blog/product-photo-remake/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "다른 판매자 사진으로 새 사진을 만들어도 저작권 문제가 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "원래 사진을 그대로 쓰면 안 돼요. 이 스킬은 원래 사진을 다시 올리지 않고, 로고·브랜드 이름·배지·원래 글 문구·사람 얼굴도 가져오지 않아요. 장면은 「메인 흰 배경」, 「치수」 같은 역할만 따르고 구도·소품·배경은 새로 만들어요. 그래도 새 사진 속 물건은 내가 실제로 파는 물건이어야 하고, 올리기 전에 한 번 더 직접 확인해 주세요. 법률 상담은 아니에요."}}, {"@type": "Question", "name": "챗GPT 무료 계정으로도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "돼요. 다만 챗GPT 무료 플랜은 「제한된 이미지 생성」이라 몇 장 만들면 기다려야 할 수 있어요. 하루에 몇 장인지는 공개돼 있지 않아요. 한도 안내가 나오면 화면에 나온 시각 뒤에 「이어서 해 줘」라고 하시면 돼요."}}, {"@type": "Question", "name": "아마존 사진은 어떻게 받나요? DataForSEO가 꼭 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아마존 상품일 때만 필요해요. 클로드가 amazon.com을 직접 열지 않고 DataForSEO에서 사진과 크기를 받아요. 가입하면 무료 1달러가 들어오고, 아마존 상품 하나에 0.005달러라서 1달러로 약 200개 상품을 받을 수 있어요. 이베이 상품은 DataForSEO 없이 크롬으로 받아요."}}, {"@type": "Question", "name": "반자동과 완전 자동 중 뭘 고르면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음엔 반자동을 추천해요. 완전 자동은 클로드가 크롬 화면을 계속 보면서 챗GPT를 직접 누르는 방식이라 클로드 사용량이 많이 들어요. 클로드도 「도구와 커넥터는 토큰을 많이 쓴다」고 안내해요. 프로 플랜으로 여러 상품을 돌리면 한도에 빨리 닿을 수 있어요."}}, {"@type": "Question", "name": "휴대폰으로도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PC(윈도우·맥)의 클로드 데스크톱 앱과 구글 크롬에서 써 주세요."}}, {"@type": "Question", "name": "만든 사진을 리스팅에 자동으로 올려 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사진을 zip 하나로 정리해 드리는 것까지예요. 리스팅에 올리는 건 직접 하시고, 올리기 전에 새 사진 속 물건이 내 실제 상품과 같은지, 로고·글자가 없는지 꼭 확인해 주세요."}}]}
+</script>
+<!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yx5quzbfyr");
+</script>
+</head>
+<body>
+
+<header class="mk-nav">
+  <div class="wrap mk-nav-in">
+    <a href="/" class="mk-logo" aria-label="미국주부 홈">
+      <span class="mk-tile">M</span>
+      <span>미국주부<small>Mompreneur Diary</small></span>
+    </a>
+    <nav class="mk-menu" id="mkMenu">
+      <a href="/#youtube">영상</a>
+      <a href="/blog/">블로그</a>
+      <a href="/blog/claude-skills/">클로드 스킬</a>
+      <a href="/blog/coloring-book-taste/">무료 맛보기</a>
+      <a href="/blog/#game">게임</a>
+      <a href="/tools/">추천 프로그램</a>
+      <a href="/contact/">문의</a>
+      <a href="/en/" class="lang">EN ↗</a>
+    </nav>
+    <div class="mk-nav-right">
+      <a href="/contact/" class="pill pill-coral">1:1 컨설팅 <span class="ar">↗</span></a>
+      <button class="mk-burger" id="mkBurger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag" style="color:var(--coral)">클로드 스킬</span>
+    <h1>상품 사진<br />AI로 새로 만들기</h1>
+  </div>
+</section>
+
+<main class="mk-article">
+<p class="hand">리스팅 링크 하나로 같은 수만큼 새 사진</p>
+
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">성공신화 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-coral" href="https://buy.stripe.com/9B6dR9bqsejscSh7Ej5os04" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $17 한 번 결제 <span class="ar">↗</span></a>
+  <a class="pill pill-lime" href="https://mikukjubu-report.github.io/2026-12-08.html" target="_blank" rel="noopener">이미 회원이세요? 스킬 파일 바로 받기 <span class="ar">↗</span></a>
+</div>
+<p class="small">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<p class="small">한 달만 가입하셔도 받은 스킬은 계속 쓰실 수 있어요. 고친 판·새 스킬과 피드백은 멤버십을 유지하실 때 받으실 수 있어요.</p>
+<div class="tldr">
+  <p><b>네, 만들 수 있어요.</b> 클로드에 <b>아마존·이베이 리스팅 링크</b> 하나만 주면, 그 리스팅 사진을 전부 받고 같은 수만큼 <b>챗GPT로 「비슷하지만 새 사진」</b>을 만들어요. 장마다 <b>크기·모양이 원래 물건과 맞는지 검사</b>하고, 전후 비교 그림과 함께 zip 하나로 저장해 드려요.</p>
+  <p>방식은 둘이에요. <b>반자동(추천)</b>은 프롬프트·검사·정리를 클로드가 하고 챗GPT에 붙여 넣는 것만 직접 해요. <b>완전 자동</b>은 클로드가 크롬으로 챗GPT까지 직접 해요. 스킬 파일은 <b>유튜브 멤버십 성공신화 등급(가장 낮은 등급)부터</b> 드려요.</p>
+</div>
+
+<h2>이렇게 말하면 돼요</h2>
+<div class="steps">
+  <div class="st"><p class="no">아마존</p><span class="t">링크나 ASIN</span><p>「상품 사진 리메이크: https://www.amazon.com/dp/B0…」</p></div>
+  <div class="st"><p class="no">이베이</p><span class="t">리스팅 링크</span><p>「이 이베이 리스팅 사진 AI로 새로 만들어 줘: https://www.ebay.com/itm/…」</p></div>
+  <div class="st"><p class="no">방식 고르기</p><span class="t">처음엔 반자동</span><p>「반자동으로 해 줘」 — 말 안 하시면 클로드가 먼저 물어봐요</p></div>
+</div>
+<p>내 상품 사진이 있으면 같이 올려 주세요. 새 사진 속 물건이 내가 실제로 파는 물건과 더 똑같아져요.</p>
+
+<h2>반자동 vs 완전 자동 — 뭐가 달라요?</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th></th><th>반자동 (추천)</th><th>완전 자동</th></tr></thead>
+  <tbody>
+    <tr><td>클로드가 하는 일</td><td>사진·크기 받기 → 장마다 프롬프트 → 내가 저장한 새 사진 검사 → 고칠 프롬프트 → 이름 정리·전후 비교·zip</td><td>반자동에서 하는 일 전부 + 크롬으로 챗GPT에 직접 붙여 넣고 그림 받기까지</td></tr>
+    <tr><td>내가 하는 일</td><td>챗GPT에 원본 사진 2장 끌어다 놓기 → 프롬프트 복사·붙여 넣기 → 나온 그림 저장 → 「검사해 줘」</td><td>링크 주기 · 처음 한 번 로그인</td></tr>
+    <tr><td>클로드 사용량</td><td><b>적어요</b> — 클로드가 챗GPT 화면을 보고 누르지 않아요</td><td><b>많아요</b> — 크롬 화면을 계속 찍어 보며 눌러요. 프로 플랜으로 여러 상품을 돌리면 한도에 빨리 닿을 수 있어요</td></tr>
+    <tr><td>Claude in Chrome 확장</td><td>이베이 상품일 때만</td><td>꼭 필요</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">클로드도 「도구와 커넥터는 토큰을 많이 써서, 관리하면 사용 한도를 아끼는 데 도움이 된다」고 안내해요 (<a href="https://support.claude.com/en/articles/11647753" target="_blank" rel="nofollow noopener">클로드 안내</a>). 맥스 플랜은 월 100달러이고 프로의 5배 사용량이에요 (<a href="https://claude.com/pricing" target="_blank" rel="nofollow noopener">클로드 요금</a>).</p>
+
+<h2>클로드가 하는 일 · 내가 할 일</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>단계</th><th>클로드가 하는 일</th><th>내가 할 일</th></tr></thead>
+  <tbody>
+    <tr><td>① 준비 점검</td><td>크롬 연결 · DataForSEO(아마존일 때) · 챗GPT 로그인(완전 자동일 때)을 먼저 확인해요</td><td>빠진 게 있으면 알려 주는 곳만 연결·로그인</td></tr>
+    <tr><td>② 사진·크기 받기</td><td>아마존은 DataForSEO로, 이베이는 크롬으로 리스팅 사진 전부와 제품 크기를 받아요. 영상 썸네일은 빼요</td><td>—</td></tr>
+    <tr><td>③ 장마다 역할 읽기</td><td>메인 흰 배경 · 특징 · 생활 · 사용 · 치수 · 비교 · 구성품처럼 장마다 역할을 정하고, 크기를 비교할 물건(손바닥·머그컵 등)을 골라요</td><td>—</td></tr>
+    <tr><td>④ 프롬프트</td><td>장마다 챗GPT에 붙여 넣을 영어 프롬프트를 복사 버튼 블록으로 드려요</td><td>반자동: 챗GPT에 붙여 넣고 그림 저장</td></tr>
+    <tr><td>⑤ 크기·모양 검사</td><td>새 사진마다 원래 물건과 모양·크기·개수·색·글자를 맞춰 보고, 틀린 장은 고칠 프롬프트를 드려요</td><td>반자동: 고칠 프롬프트를 같은 챗GPT 대화에 붙여 넣기</td></tr>
+    <tr><td>⑥ 저장</td><td>이름 정리 · 아마존 메인은 가장자리를 순백으로 · 전후 비교 그림 · zip 하나</td><td>리스팅에 직접 올리기</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>크기·모양 검사 — AI 사진이 제일 많이 틀리는 곳</h2>
+<p>AI 사진은 그럴듯해 보여도 <b>물건 크기가 엉뚱하거나 모양이 살짝 다른</b> 일이 자주 있어요. 손바닥만 한 물건이 쟁반만 하게 나오거나, 두툼한 물건이 얇은 판처럼 나오는 식이에요. 그대로 올리면 받아 본 구매자가 「사진이랑 달라요」라고 느낄 수 있어요. 그래서 이 스킬은 장마다 두 가지를 같은 무게로 봐요.</p>
+<ul>
+  <li><b>모양 검사</b> — 두께·몸통·곡선·다리·칸·구멍·부품 수가 원래 물건과 같은지. 하나라도 다르면 크기가 맞아도 다시 만들어요.</li>
+  <li><b>크기 검사</b> — 옆에 놓인 손·머그컵 같은 물건과 비교해 실제 크기 비율이 맞는지. 리스팅에 적힌 치수만 그림에 넣고, 없는 숫자는 지어내지 않아요.</li>
+  <li>그 밖에 — 정사각 그림인지, 긴 변이 1,000px 이상인지, 치수 글자 철자가 맞는지, 없는 기능·구성품이 생기지 않았는지도 봐요.</li>
+</ul>
+<figure class="shot narrow"><img src="/img/product-photo-remake-size.jpg" alt="스킬로 새로 만든 치수 사진 — 흰 바탕에 골지 무늬 흰 도자기 수저통과 리스팅에 적힌 폭·높이 치수선" width="700" height="700" loading="lazy" /><figcaption>새로 만든 치수 사진 — 치수 숫자는 리스팅에 적힌 것만 넣어요</figcaption></figure>
+
+<h2>직접 돌려 본 결과 — 도자기 수저통</h2>
+<p>2026년 12월 9일, 아마존의 흰 도자기 수저통 리스팅 하나로 <b>반자동</b>을 처음부터 끝까지 돌려 봤어요(미국주부 상품이 아닌 시험용 리스팅이에요). 리스팅 사진의 역할을 그대로 따라서 메인 흰 배경부터 치수·특징·생활·비교·전후·다른 쓰임까지 <b>같은 수만큼</b> 새로 만들었어요.</p>
+<figure class="shot"><img src="/img/product-photo-remake-new7.jpg" alt="상품 사진 리메이크 스킬로 새로 만든 수저통 사진 — 메인 흰 배경, 치수, 특징, 생활, 비교, 전후, 다른 쓰임" width="1220" height="684" loading="lazy" /><figcaption>스킬로 새로 만든 사진 — 장마다 원래 리스팅 사진의 역할만 따르고 구도·배경은 새로</figcaption></figure>
+<p class="small">원래 리스팅 사진은 다른 판매자가 찍은 사진이라 이 글에는 싣지 않았어요. 스킬을 돌리면 내 컴퓨터에 원본과 새 사진을 위아래로 놓은 <b>전후 비교 그림</b>이 같이 저장돼요.</p>
+
+<h2>돈은 얼마나 드나요?</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>무엇</th><th></th><th>돈</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 Pro 이상</td><td><span class="need must">꼭 필요</span></td><td>월 20달러(매월 결제) · 1년 결제면 월 17달러. 크롬 연결(Claude in Chrome)이 유료 플랜에서만 돼요 (<a href="https://claude.com/pricing" target="_blank" rel="nofollow noopener">클로드 요금</a>)</td></tr>
+    <tr><td>챗GPT</td><td><span class="need must">꼭 필요</span></td><td>그림을 여기서 만들어요. 무료 플랜도 그림은 되지만 「제한된 이미지 생성」이라 몇 장 뒤 기다려야 할 수 있어요 (<a href="https://chatgpt.com/pricing" target="_blank" rel="nofollow noopener">챗GPT 요금</a>)</td></tr>
+    <tr><td><a href="https://try.dataforseo.com/s8ycqpq8arhl" target="_blank" rel="sponsored nofollow noopener">DataForSEO</a></td><td><span class="need opt">아마존만</span></td><td>가입하면 무료 1달러. 아마존 상품 하나에 0.005달러(<b>1센트도 안 돼요</b>)라 1달러로 약 200개 상품을 받아요 (<a href="https://dataforseo.com/pricing/merchant/amazon-api" target="_blank" rel="nofollow noopener">DataForSEO 요금</a>). 이베이만 하시면 필요 없어요</td></tr>
+    <tr><td>구글 크롬 + Claude in Chrome 확장</td><td><span class="need opt">이베이·완전 자동</span></td><td>무료. 반자동으로 아마존 상품만 하시면 없어도 돼요</td></tr>
+  </tbody>
+</table>
+</div>
+<p>→ 「전부 무료」는 아니에요. <b>클로드 유료 플랜은 꼭 있어야 해요.</b></p>
+
+<h2>저작권 — 꼭 지켜 주세요</h2>
+<div class="warn">
+  <p><b>다른 판매자 사진을 그대로 가져다 쓰면 안 돼요.</b> 이 스킬은 원래 사진을 다시 올리지 않고, 장면의 <b>역할만</b> 따라서 구도·소품·배경을 새로 만들어요. 로고·브랜드 이름·「Best Seller」 같은 배지·원래 글 문구·사람 얼굴은 가져오지 않아요. 사람이 나오면 얼굴 없이 손·팔만 넣어요.</p>
+  <p><b>새 사진 속 물건 = 내가 실제로 파는 물건</b>이어야 해요. 다른 물건을 이 사진으로 팔면 안 돼요. 올리기 전에 모양·색·개수가 내 상품과 같은지, 로고·글자가 없는지 한 번 더 보시고, 사람(손 포함)이 나오는 사진은 마켓의 AI 이미지 규정을 확인해 주세요.</p>
+</div>
+
+<h2>필요한 것</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>준비물</th><th></th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>클로드 Pro 이상</td><td><span class="need must">꼭 필요</span></td><td>미국 기준 월 20달러(1년 결제는 할인돼요 · 금액은 결제 화면 기준). 미국주부가 Pro 이상에서 만들고 시험한 스킬이라, 클로드 무료 요금제로는 쓰지 마세요 (<a href="https://support.claude.com/en/articles/8325606" target="_blank" rel="nofollow noopener">클로드 요금제 안내</a>)</td></tr>
+    <tr><td>클로드 데스크톱 앱 (윈도우·맥)</td><td><span class="need must">꼭 필요</span></td><td>여기서 써요. 파이썬 같은 프로그램은 따로 설치하지 않아도 돼요</td></tr>
+    <tr><td>챗GPT 계정</td><td><span class="need must">꼭 필요</span></td><td>크롬에서 로그인만 돼 있으면 돼요. 비밀번호는 클로드 대화창에 쓰지 마세요</td></tr>
+    <tr><td><a href="https://try.dataforseo.com/s8ycqpq8arhl" target="_blank" rel="sponsored nofollow noopener">DataForSEO</a> 계정</td><td><span class="need opt">아마존만</span></td><td>클로드에 커넥터로 한 번 연결해요. 비밀번호·API 키를 어디에 복사할 필요는 없어요</td></tr>
+    <tr><td>구글 크롬 + Claude in Chrome 확장</td><td><span class="need opt">이베이·완전 자동</span></td><td>클로드가 내 크롬을 직접 움직이게 해 주는 확장이에요 (<a href="https://support.claude.com/en/articles/12012173" target="_blank" rel="nofollow noopener">클로드 안내</a>)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>설치·연결 순서(DataForSEO 가입 → 클로드 연결 → 크롬 확장 → 챗GPT 로그인 → 스킬 올리기)는 자료실에 그림 없이 따라 하실 수 있게 한 단계씩 적어 두었어요. 스킬 파일 올리는 법은 <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>에도 있어요.</p>
+
+<h2>안 되는 것</h2>
+<ul>
+  <li>클로드가 리스팅에 사진을 올려 주지는 않아요. 올리는 건 직접 하세요.</li>
+  <li>클로드가 amazon.com을 직접 열지 않아요. 아마존 사진은 DataForSEO로만 받아요.</li>
+  <li>비밀번호·로그인·「Google로 계속하기」 같은 버튼은 클로드가 대신 누르지 않아요. 그 화면이 나오면 멈추고 알려 드려요.</li>
+  <li>챗GPT 한도에 걸리면 거기서 멈추고, 만든 것까지 저장한 뒤 남은 장 번호를 알려 드려요.</li>
+</ul>
+
+<h2>스킬 받기 (성공신화 등급부터)</h2>
+<p>스킬 파일(zip)과 설치·연결 안내는 <a href="https://mikukjubu-report.github.io/2026-12-08.html" target="_blank" rel="noopener">유튜브 멤버십 자료실</a>에 있어요. 가장 낮은 등급인 성공신화부터 받으실 수 있고, 비밀번호는 회원 전용 게시물에 올려 드려요.</p>
+<div class="yt">
+  <a class="pill pill-plum" href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">성공신화 등급으로 가입하기 <span class="ar">↗</span></a>
+  <a class="pill pill-coral" href="https://buy.stripe.com/9B6dR9bqsejscSh7Ej5os04" target="_blank" rel="noopener">멤버십 없이 이 스킬만 받기 — $17 한 번 결제 <span class="ar">↗</span></a>
+  <a class="pill pill-lime" href="https://mikukjubu-report.github.io/2026-12-08.html" target="_blank" rel="noopener">이미 회원이세요? 스킬 파일 바로 받기 <span class="ar">↗</span></a>
+</div>
+<p class="small">결제하면 바로 받는 곳과 비밀번호가 화면과 메일로 와요 · 디지털 상품이라 환불은 안 돼요</p>
+<div class="memnote"><b>📌 멤버십 안내</b> 한 달만 가입하셔도 그때 받으신 스킬은 그 뒤에도 계속 쓰실 수 있어요. 다만 클로드나 아마존 규칙이 바뀌면 스킬도 고친 판이 나오고, 새 스킬도 계속 늘어나요. <b>고친 판과 새 스킬을 받으시고, 저한테 피드백·질문을 주고받으시려면 멤버십을 계속 유지해 주셔야 해요.</b></div>
+<p class="small">받는 법·올리는 법은 <a href="/blog/claude-skills-how-to/">클로드 스킬 사용법</a>에, 다른 클로드 스킬은 <a href="/blog/claude-skills/">클로드 스킬 모음</a>에 있어요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>다른 판매자 사진으로 새 사진을 만들어도 저작권 문제가 없나요?</h3>
+<p>원래 사진을 그대로 쓰면 안 돼요. 이 스킬은 원래 사진을 다시 올리지 않고, 로고·브랜드 이름·배지·원래 글 문구·사람 얼굴도 가져오지 않아요. 장면은 「메인 흰 배경」, 「치수」 같은 역할만 따르고 구도·소품·배경은 새로 만들어요. 그래도 새 사진 속 물건은 내가 실제로 파는 물건이어야 하고, 올리기 전에 한 번 더 직접 확인해 주세요. 법률 상담은 아니에요.</p>
+<h3>챗GPT 무료 계정으로도 되나요?</h3>
+<p>돼요. 다만 챗GPT 무료 플랜은 「제한된 이미지 생성」이라 몇 장 만들면 기다려야 할 수 있어요. 하루에 몇 장인지는 공개돼 있지 않아요. 한도 안내가 나오면 화면에 나온 시각 뒤에 「이어서 해 줘」라고 하시면 돼요.</p>
+<h3>아마존 사진은 어떻게 받나요? DataForSEO가 꼭 있어야 하나요?</h3>
+<p>아마존 상품일 때만 필요해요. 클로드가 amazon.com을 직접 열지 않고 DataForSEO에서 사진과 크기를 받아요. 가입하면 무료 1달러가 들어오고, 아마존 상품 하나에 0.005달러라서 1달러로 약 200개 상품을 받을 수 있어요. 이베이 상품은 DataForSEO 없이 크롬으로 받아요.</p>
+<h3>반자동과 완전 자동 중 뭘 고르면 되나요?</h3>
+<p>처음엔 반자동을 추천해요. 완전 자동은 클로드가 크롬 화면을 계속 보면서 챗GPT를 직접 누르는 방식이라 클로드 사용량이 많이 들어요. 클로드도 「도구와 커넥터는 토큰을 많이 쓴다」고 안내해요. 프로 플랜으로 여러 상품을 돌리면 한도에 빨리 닿을 수 있어요.</p>
+<h3>휴대폰으로도 되나요?</h3>
+<p>아니요. PC(윈도우·맥)의 클로드 데스크톱 앱과 구글 크롬에서 써 주세요.</p>
+<h3>만든 사진을 리스팅에 자동으로 올려 주나요?</h3>
+<p>아니요. 사진을 zip 하나로 정리해 드리는 것까지예요. 리스팅에 올리는 건 직접 하시고, 올리기 전에 새 사진 속 물건이 내 실제 상품과 같은지, 로고·글자가 없는지 꼭 확인해 주세요.</p>
+
+<h2>출처</h2>
+<p><a href="https://claude.com/pricing" target="_blank" rel="nofollow noopener">클로드 요금(Pro·Max)</a> ·
+<a href="https://support.claude.com/en/articles/11647753" target="_blank" rel="nofollow noopener">클로드 「사용 한도 아끼기 — 도구·커넥터」</a> ·
+<a href="https://support.claude.com/en/articles/12012173" target="_blank" rel="nofollow noopener">클로드 「Claude in Chrome 시작하기」</a> ·
+<a href="https://chatgpt.com/pricing" target="_blank" rel="nofollow noopener">챗GPT 요금(무료 플랜 이미지)</a> ·
+<a href="https://dataforseo.com/help-center/how-does-your-free-unlimited-trial-work" target="_blank" rel="nofollow noopener">DataForSEO 「무료 체험 1달러」</a> ·
+<a href="https://dataforseo.com/pricing/merchant/amazon-api" target="_blank" rel="nofollow noopener">DataForSEO 「아마존 상품 정보 요금」</a> · 미국주부 직접 테스트(2026년 12월 9일 아마존 도자기 수저통 · 이베이 원목 휴대폰 거치대)</p>
+<p class="updated">2026년 12월 9일 기준 · 요금·메뉴 이름은 바뀔 수 있어요 · 협찬 아님</p>
+
+<a href="/blog/claude-skills/" class="back">← 클로드 스킬 모음으로</a>
+</main>
+
+<footer class="mk-ft">
+  <div class="wrap">
+    <div class="mk-ft-top">
+      <div class="mk-ft-brand">
+        <a href="/" class="mk-logo"><span class="mk-tile">M</span><span>미국주부<small>Mompreneur Diary</small></span></a>
+        <p>미국에서 1인 사업하는 한국 주부. 온라인 마케팅 · 드랍쉬핑 · 온라인 셀러 컨설팅.</p>
+      </div>
+      <div class="mk-ft-col">
+        <h5>둘러보기</h5>
+        <a href="/#youtube">영상</a>
+        <a href="/blog/">블로그</a>
+        <a href="/blog/claude-skills/">클로드 스킬</a>
+        <a href="/blog/coloring-book-taste/">무료 맛보기</a>
+        <a href="/blog/#game">게임</a>
+        <a href="/tools/">추천 프로그램</a>
+        <a href="/contact/">문의</a>
+      </div>
+      <div class="mk-ft-col">
+        <h5>커뮤니티 · 연결</h5>
+        <a href="https://www.youtube.com/@mikukjubu" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+        <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 →</a>
+        <a href="https://discord.gg/HgDDT2C6rs" target="_blank" rel="noopener">Discord 커뮤니티 →</a>
+        <a href="https://www.instagram.com/mikukjubu/" target="_blank" rel="noopener">인스타그램 @mikukjubu →</a>
+      </div>
+    </div>
+    <div class="mk-ft-bot">
+      <span>© 2026 미국주부 · Mompreneur Diary. All rights reserved.</span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/disclosure.html">제휴 공시</a> · <a href="/en/">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/mk.js?v=20260924" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b3d857e23354a79b458004691c28056"}'></script>
+</body>
+</html>
