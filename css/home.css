@@ -106,8 +106,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tag{display:block;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--soft);text-transform:uppercase}
 .t{font-size:clamp(30px,3.6vw,48px);font-weight:900;letter-spacing:-.035em;color:var(--plum);line-height:1.15;margin-top:8px}
 .s{color:var(--soft);font-size:16.5px;max-width:430px}
-.step{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:4px 14px 4px 4px;font-weight:800;font-size:13.5px;margin-bottom:16px}
-.step b{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:13px;border:2px solid var(--ink)}
 .more-row{margin-top:34px}
 /* 나타나기 — transform 대신 translate 속성(카드 기울기·hover 와 안 부딪힘) */
 html.js .rv{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .6s ease,transform .2s,box-shadow .15s}
@@ -145,30 +143,6 @@ html.js .rv.in{opacity:1;translate:none}
 .marq span{font-size:21px;font-weight:900;letter-spacing:.04em;color:var(--lime);white-space:nowrap;padding:0 24px}
 .marq span::before{content:"✦";color:var(--coral);margin-right:48px}
 @keyframes mq{to{transform:translateX(-50%)}}
-
-/* 3) 어떤 걸 배우고 싶으세요? — 큰 숫자 카드, 가운데만 아래로 */
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px;align-items:start}
-.pick{position:relative;display:flex;flex-direction:column;min-height:270px;border:2.5px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:24px 24px 26px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.pick:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
-.pick:nth-child(1){background:var(--lime)}.pick:nth-child(2){background:var(--lilac);margin-top:38px}.pick:nth-child(3){background:var(--peach)}
-.pick .big{position:absolute;right:10px;bottom:-34px;font-size:150px;font-weight:900;line-height:1;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2.5px rgba(24,15,46,.2);pointer-events:none}
-.pick .ico{width:58px;height:58px;border-radius:17px;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
-.pick .ico svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pick .arw{position:absolute;right:20px;top:20px;width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:900}
-.pick .k{font-size:12.5px;font-weight:800;letter-spacing:.08em;margin-top:22px}
-.pick h3{font-size:27px;font-weight:900;letter-spacing:-.035em;margin-top:4px;line-height:1.2}
-.pick p{font-size:15.5px;margin-top:6px;position:relative}
-
-/* 4) 오늘의 작은 시작 — 세 걸음 길잡이 */
-.today{padding:0 0 10px}
-.tline{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:var(--cream2);border:2.5px solid var(--ink);border-radius:28px;padding:28px 32px}
-.tline h2{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--plum);line-height:1.2}
-.tline h2 small{display:block;font-size:12.5px;letter-spacing:.12em;color:var(--soft);font-weight:800;margin-bottom:4px}
-.tline ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.tline li a{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:13px 16px;box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:17px;transition:transform .15s,box-shadow .15s}
-.tline li a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.tline .ck{width:32px;height:32px;border-radius:50%;background:var(--plum);color:var(--lime);display:grid;place-items:center;font-size:15px;font-weight:900;flex:none}
-.tline li a::after{content:"↓";margin-left:auto;color:var(--coral);font-weight:900}
 
 /* 5) 최신 영상 — 왼쪽 주황 카드 + 큰 영상 1 · 작은 영상 2 */
 .vwrap{display:grid;grid-template-columns:330px 1fr;gap:40px;margin-top:44px;align-items:start}
@@ -276,7 +250,6 @@ html.js .rv.in{opacity:1;translate:none}
   .tbox,.cta,.cgrid,.bgrid,.vwrap,.tl-grid{grid-template-columns:1fr}
   .vside,.cgrid > div:first-child{position:static}
   .vcv{max-width:420px}
-  .tline{grid-template-columns:1fr;gap:16px}
   .sk-grid{grid-template-columns:1fr 1fr}
   .tgrid{grid-template-columns:repeat(4,1fr)}
   .n33 b{font-size:130px}
@@ -321,11 +294,6 @@ html.js .rv.in{opacity:1;translate:none}
   .tf-row{flex-direction:column}
   .tf-ok .pill{width:100%;justify-content:center}
   .marq span{font-size:17px;padding:0 16px}.marq span::before{margin-right:32px}
-  .picks{grid-template-columns:1fr;gap:18px;margin-top:30px}
-  .pick{min-height:0}.pick:nth-child(2){margin-top:0}
-  .pick .big{font-size:110px;bottom:-24px}
-  .tline{padding:22px 18px;border-radius:22px}
-  .tline ol{grid-template-columns:1fr;gap:10px}
   .vlist{grid-template-columns:1fr;gap:18px}
   .vcard:first-child .vt{font-size:18px}
   .brow{grid-template-columns:96px 1fr;gap:12px;padding:9px 12px 9px 9px}
@@ -363,8 +331,6 @@ html.rm .cap-shot{display:block;width:100%;border:2px solid var(--ink);border-ra
   .top{transition:none}
 }
 
-/* 영어판(/en/) — 맛보기·블로그·스킬 구역이 없어 「오늘의 작은 시작」은 링크 없는 체크 목록 */
-.tline li > span{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:13px 16px;box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:17px}
 html[lang="en"] .intro h1{font-size:clamp(34px,3.5vw,52px)}
 @media (max-width:700px){html[lang="en"] .intro h1{font-size:28px}html[lang="en"] .hi{margin-bottom:14px}}
 
@@ -378,4 +344,46 @@ html[lang="en"] .intro h1{font-size:clamp(34px,3.5vw,52px)}
   .cap .btns .pill{font-size:12.5px;padding:8px 11px}
   .view{container-type:size}
   .frame{height:max(100cqh,56.25cqw)}
+}
+
+/* ── 2026-12-10 사이트 정리: 첫 화면 멤버십 한 줄 + 멤버십 등급 비교 칸 + 바닥글 4칸 ── */
+.memhi{display:block;margin-top:14px;max-width:470px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font-size:15.5px;line-height:1.55;font-weight:600}
+.memhi b{font-weight:900;color:var(--plum);background:linear-gradient(to top,var(--lime) 0 .42em,transparent .42em)}
+.mem{background:var(--cream2);border-block:2.5px solid var(--ink)}
+.mgrid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:26px;margin-top:56px;align-items:stretch}
+.tier{position:relative;display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:28px 26px 26px}
+.tier.best{background:var(--lime);box-shadow:10px 10px 0 var(--ink);transform:translateY(-14px)}
+.tier .rec{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--coral);color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:4px 16px;font-weight:900;font-size:14.5px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.tier .nm{font-size:15px;font-weight:800;color:var(--soft)}
+.tier.best .nm{color:var(--plum)}
+.tier .pr{font-size:44px;font-weight:900;letter-spacing:-.04em;color:var(--plum);line-height:1.1;margin-top:2px}
+.tier .pr small{font-size:16px;font-weight:800;color:var(--soft);letter-spacing:0;margin-left:4px}
+.tier .one{font-size:15.5px;font-weight:800;margin-top:8px;line-height:1.45}
+.tier ul{list-style:none;margin:18px 0 22px;display:grid;gap:10px;font-size:15px;line-height:1.5}
+.tier li{position:relative;padding-left:28px}
+.tier li::before{content:'✓';position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;background:var(--plum);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+.tier li b{font-weight:800}
+.tier li small{display:block;color:var(--soft);font-size:13px;line-height:1.45}
+.tier.best li small{color:#3a2d55}
+.tier .val{background:#fff;border:2px dashed var(--ink);border-radius:14px;padding:11px 13px;font-size:14.5px;font-weight:700;line-height:1.55;margin:0 0 20px}
+.tier .val b{color:var(--plum);font-weight:900}
+.tier .pill{margin-top:auto;justify-content:center;white-space:normal;text-align:center}
+.mnote{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:14.5px;color:var(--soft);line-height:1.65}
+.mnote p{max-width:660px}
+.mnote .lib{display:flex;gap:10px;flex-wrap:wrap}
+.mnote .lib .pill{font-size:14px;padding:9px 15px}
+.ft-top{grid-template-columns:1.3fr 1fr 1fr 1fr}
+@media (max-width:1000px){
+  .mgrid{grid-template-columns:1fr;max-width:560px;margin-inline:auto;gap:34px}
+  .tier.best{transform:none;order:-1}
+}
+@media (max-width:700px){
+  .memhi{font-size:13.5px;padding:8px 11px;margin-top:10px;box-shadow:3px 3px 0 var(--ink)}
+  .mgrid{margin-top:46px}
+  .tier{padding:24px 18px 20px;border-radius:22px;box-shadow:5px 5px 0 var(--ink)}
+  .tier.best{box-shadow:7px 7px 0 var(--ink)}
+  .tier .pr{font-size:38px}
+  .tier ul{font-size:14.5px}
+  .mnote{margin-top:34px}
+  .ft-top{grid-template-columns:1fr 1fr}
 }
