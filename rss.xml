@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>미국주부 블로그</title>
-<link>https://mikukjubu.com/blog/</link>
+<link>https://mikukjubu.com/</link>
+<atom:link href="https://mikukjubu.com/rss.xml" rel="self" type="application/rss+xml" />
 <description>클로드 스킬·AI 자동화·아마존·엣시·KDP 온라인 판매를 미국에서 직접 해 보고 정리한 글</description>
 <language>ko</language>
 <lastBuildDate>Wed, 09 Dec 2026 09:00:00 -0500</lastBuildDate>
