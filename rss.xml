@@ -6,7 +6,14 @@
 <atom:link href="https://mikukjubu.com/rss.xml" rel="self" type="application/rss+xml" />
 <description>클로드 스킬·AI 자동화·아마존·엣시·KDP 온라인 판매를 미국에서 직접 해 보고 정리한 글</description>
 <language>ko</language>
-<lastBuildDate>Wed, 09 Dec 2026 09:00:00 -0500</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 09:00:00 -0500</lastBuildDate>
+<item>
+<title>구글 캘린더로 5년 다이어리 쓰는 법 — 작년 오늘, 재작년 오늘이 오늘 칸에 저절로</title>
+<link>https://mikukjubu.com/blog/5year-diary/</link>
+<guid isPermaLink="true">https://mikukjubu.com/blog/5year-diary/</guid>
+<description>네, 구글 캘린더 안에서 5년 다이어리를 쓸 수 있어요. 1~5년 전 같은 날 일기와 일정이 매일 오늘 칸에 모이고, 5년치를 한 화면에서 보며 바로 써요.</description>
+<pubDate>Sat, 12 Dec 2026 09:00:00 -0500</pubDate>
+</item>
 <item>
 <title>아마존·이베이 상품 사진, AI로 새로 만들 수 있을까? — 상품 사진 리메이크 클로드 스킬</title>
 <link>https://mikukjubu.com/blog/product-photo-remake/</link>
