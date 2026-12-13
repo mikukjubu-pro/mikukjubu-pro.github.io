@@ -17,14 +17,21 @@
     els: [...s.querySelectorAll('[data-fx]')].map(e => ({ e, f: parse((mobile.matches && e.dataset.fxM) || e.dataset.fx) }))
   }));
   const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
-  let queued = false;
-  function tick() {
+  /* 부드럽게 따라가기(2026-12-12): 휠은 한 번에 크게 뛰어서 움직임이 툭툭 끊김 → 진행도가 약 0.1초에 걸쳐 따라가게 */
+  let queued = false, last = 0;
+  function tick(ts) {
     queued = false;
-    const vh = innerHeight;
+    const vh = innerHeight, dt = last ? Math.min(.1, (ts - last) / 1000) : 1 / 60;
+    last = ts;
+    const k = 1 - Math.exp(-dt / .09);
+    let moving = false;
     for (const sc of scenes) {
       const r = sc.s.getBoundingClientRect();
-      if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
-      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      if (r.bottom < -vh * .2 || r.top > vh * 1.2) { sc.p = undefined; continue; }
+      const goal = clamp(-r.top / Math.max(1, r.height - vh));
+      const p = sc.p === undefined || Math.abs(goal - sc.p) < .0005 ? goal : sc.p + (goal - sc.p) * k;
+      if (p !== goal) moving = true;
+      sc.p = p;
       sc.s.style.setProperty('--p', p.toFixed(4));
       const now = sc.cuts.filter(c => p >= c).length;
       if (now !== sc.now) {
@@ -41,11 +48,12 @@
         if (f.o) e.style.opacity = lerp(f.o[0], f.o[1], t);
       }
     }
+    if (moving) req(); else last = 0;
   }
   const req = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
   build();
   mobile.addEventListener('change', () => { build(); req(); });
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
-  tick();
+  tick(performance.now());
 })();
