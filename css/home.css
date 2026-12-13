@@ -93,6 +93,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .cap .btns{margin-top:14px;gap:8px}
 .cap .btns .pill{font-size:14px;padding:9px 15px}
 .cap-shot{display:none}
+/* 처음 열 때 한꺼번에 나타나기(2026-12-13 · 엔진이 html.ls-i 를 붙임 · 스크립트가 없어도 3초 뒤엔 보임) */
+@keyframes ls-in{to{opacity:1}}
+.hero .frame{transition:opacity .35s ease-out}
+html:not(.ls-i):not(.rm) .hero .frame{opacity:0;animation:ls-in 0s linear 3s forwards}
+@media (prefers-reduced-motion:reduce){.hero .frame{transition:none}}
 .rail{position:absolute;z-index:12;left:max(40px,5vw);bottom:26px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;color:var(--plum)}
 .rail i{display:block;width:150px;height:6px;border-radius:9px;background:rgba(46,26,94,.18);overflow:hidden}
 .rail i::after{content:"";display:block;height:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0))}

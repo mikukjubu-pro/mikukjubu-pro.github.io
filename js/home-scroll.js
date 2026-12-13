@@ -17,6 +17,12 @@
     els: [...s.querySelectorAll('[data-fx]')].map(e => ({ e, f: parse((mobile.matches && e.dataset.fxM) || e.dataset.fx) }))
   }));
   const lerp = (a, b, t) => a + (b - a) * t, clamp = v => Math.min(1, Math.max(0, v));
+  /* 움직임을 화면 점 단위로 맞춤(2026-12-13): 반 점 위치에 그리면 큰 글자·그림 가장자리가 지글거림 */
+  const snap = v => Math.round(v * devicePixelRatio) / devicePixelRatio;
+  /* 처음 열 때(2026-12-13): 첫 장면 그림이 하나씩 튀어나오면 「찌지직」 → 다 준비되면 html.ls-i 로 한꺼번에(CSS 가 3초 뒤엔 어차피 보여 줌) */
+  const show = () => H.classList.add('ls-i');
+  Promise.all([...document.querySelectorAll('.hero .frame img[src]:not([loading=lazy])')].map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(show);
+  setTimeout(show, 2500);
   /* 부드럽게 따라가기(2026-12-12): 휠은 한 번에 크게 뛰어서 움직임이 툭툭 끊김 → 진행도가 약 0.1초에 걸쳐 따라가게 */
   let queued = false, last = 0;
   function tick(ts) {
@@ -41,7 +47,7 @@
       for (const { e, f } of sc.els) {
         const [a, b] = f.r || [0, 1], t = clamp((p - a) / (b - a));
         let tf = '';
-        if (f.x || f.y) tf += `translate3d(${f.x ? lerp(f.x[0], f.x[1], t) : 0}%,${f.y ? lerp(f.y[0], f.y[1], t) : 0}%,0)`;
+        if (f.x || f.y) tf += `translate3d(${f.x ? snap(lerp(f.x[0], f.x[1], t) * e.offsetWidth / 100) : 0}px,${f.y ? snap(lerp(f.y[0], f.y[1], t) * e.offsetHeight / 100) : 0}px,0)`;
         if (f.s) tf += ` scale(${lerp(f.s[0], f.s[1], t)})`;
         if (f.rot) tf += ` rotate(${lerp(f.rot[0], f.rot[1], t)}deg)`;
         if (tf) e.style.transform = tf;
