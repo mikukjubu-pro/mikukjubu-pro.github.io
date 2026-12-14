@@ -36,6 +36,7 @@
   "inLanguage": "ko",
   "author": { "@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/" },
   "blogPost": [
+    { "@type": "BlogPosting", "headline": "코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계", "url": "https://mikukjubu.com/blog/moving-homepage/", "datePublished": "2026-12-13", "description": "네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요." },
     { "@type": "BlogPosting", "headline": "구글 캘린더로 5년 다이어리 쓰는 법 — 작년 오늘, 재작년 오늘이 오늘 칸에 저절로", "url": "https://mikukjubu.com/blog/5year-diary/", "datePublished": "2026-12-12", "description": "네, 구글 캘린더 안에서 5년 다이어리를 쓸 수 있어요. 1~5년 전 같은 날 일기와 일정이 매일 오늘 칸에 모이고, 5년치를 한 화면에서 보며 바로 써요." },
     { "@type": "BlogPosting", "headline": "아마존·이베이 상품 사진, AI로 새로 만들 수 있을까? — 상품 사진 리메이크 클로드 스킬", "url": "https://mikukjubu.com/blog/product-photo-remake/", "datePublished": "2026-12-09", "description": "리스팅 링크 하나면 클로드가 사진을 전부 받아 챗GPT로 같은 수만큼 새 사진을 만들고 크기·모양까지 검사해요. 반자동·완전 자동, 성공신화 등급부터." },
     { "@type": "BlogPosting", "headline": "무료 맛보기 클로드 스킬 — 말 한 줄로 컬러링북 PDF 만들기", "url": "https://mikukjubu.com/blog/coloring-book-taste/", "datePublished": "2026-12-08", "description": "「강아지 컬러링북 만들어 줘」 한 줄이면 클로드가 그림 문장 5개를 써 줘요. 챗GPT에 붙여 넣어 그림을 받고 클로드에 올리면 컬러링북 PDF가 나와요. 맛보기 스킬은 무료예요." },
@@ -125,10 +126,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="카테고리">
       <button class="tab active" type="button" data-cat="all" aria-selected="true">전체</button>
+      <button class="tab" type="button" data-cat="free" aria-selected="false">무료 자료</button>
       <button class="tab" type="button" data-cat="ai-tools" aria-selected="false">AI 도구</button>
       <button class="tab" type="button" data-cat="claude-skill" aria-selected="false">클로드 스킬</button>
       <button class="tab" type="button" data-cat="game" aria-selected="false">게임</button>
-      <button class="tab" type="button" data-cat="free" aria-selected="false">무료 자료</button>
       <button class="tab" type="button" data-cat="logistics" aria-selected="false">셀러 물류</button>
       <button class="tab" type="button" data-cat="calc" aria-selected="false">무료 계산기</button>
       <button class="tab" type="button" data-cat="ai-web" aria-selected="false">AI 웹사이트</button>
@@ -137,8 +138,17 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <button class="tab" type="button" data-cat="review" aria-selected="false">도구 리뷰</button>
     </div>
     <div class="pgrid">
-      <a class="post reveal" href="/blog/5year-diary/" data-cat="ai-tools">
-        <img class="th" src="/img/5year-diary-cover.png" alt="구글 캘린더로 5년 다이어리 쓰기" width="1200" height="675" fetchpriority="high" />
+      <a class="post reveal" href="/blog/moving-homepage/" data-cat="free">
+        <img class="th" src="/img/moving-homepage-cover.png" alt="움직이는 홈페이지 첫 화면 만들기 — 무료 틀" width="1200" height="675" fetchpriority="high" />
+        <div class="p-body">
+          <div class="p-meta"><span class="p-tag">무료 자료</span><span class="p-date">2026. 12. 13.</span></div>
+          <h2>코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계</h2>
+          <p>네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요.</p>
+          <span class="more">읽어보기 →</span>
+        </div>
+      </a>
+      <a class="post reveal d1" href="/blog/5year-diary/" data-cat="ai-tools">
+        <img class="th" src="/img/5year-diary-cover.png" alt="구글 캘린더로 5년 다이어리 쓰기" width="1200" height="675" loading="lazy" decoding="async" />
         <div class="p-body">
           <div class="p-meta"><span class="p-tag">AI 도구</span><span class="p-date">2026. 12. 12.</span></div>
           <h2>구글 캘린더로 5년 다이어리 쓰는 법 — 작년 오늘, 재작년 오늘이 오늘 칸에 저절로</h2>
@@ -146,7 +156,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <span class="more">읽어보기 →</span>
         </div>
       </a>
-      <a class="post reveal d1" href="/blog/product-photo-remake/" data-cat="claude-skill">
+      <a class="post reveal d2" href="/blog/product-photo-remake/" data-cat="claude-skill">
         <img class="th" src="/img/product-photo-remake-cover.png" alt="상품 사진 AI로 새로 만들기 — 클로드 스킬" width="1200" height="675" loading="lazy" decoding="async" />
         <div class="p-body">
           <div class="p-meta"><span class="p-tag">클로드 스킬</span><span class="p-date">2026. 12. 9.</span></div>

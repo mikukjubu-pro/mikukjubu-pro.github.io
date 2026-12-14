@@ -50,6 +50,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/" />
   </url>
   <url>
+    <loc>https://mikukjubu.com/blog/moving-homepage/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/moving-homepage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/moving-homepage/" />
+  </url>
+  <url>
     <loc>https://mikukjubu.com/blog/5year-diary/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/5year-diary/" />

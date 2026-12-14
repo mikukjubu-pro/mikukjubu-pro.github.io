@@ -6,7 +6,14 @@
 <atom:link href="https://mikukjubu.com/rss.xml" rel="self" type="application/rss+xml" />
 <description>클로드 스킬·AI 자동화·아마존·엣시·KDP 온라인 판매를 미국에서 직접 해 보고 정리한 글</description>
 <language>ko</language>
-<lastBuildDate>Sat, 12 Dec 2026 09:00:00 -0500</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 09:00:00 -0500</lastBuildDate>
+<item>
+<title>코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계</title>
+<link>https://mikukjubu.com/blog/moving-homepage/</link>
+<guid isPermaLink="true">https://mikukjubu.com/blog/moving-homepage/</guid>
+<description>네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요.</description>
+<pubDate>Sun, 13 Dec 2026 09:00:00 -0500</pubDate>
+</item>
 <item>
 <title>구글 캘린더로 5년 다이어리 쓰는 법 — 작년 오늘, 재작년 오늘이 오늘 칸에 저절로</title>
 <link>https://mikukjubu.com/blog/5year-diary/</link>

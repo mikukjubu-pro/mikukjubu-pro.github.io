@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계 · 미국주부</title>
+<meta name="description" content="네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요." />
+
+<link rel="canonical" href="https://mikukjubu.com/blog/moving-homepage/" />
+<link rel="alternate" hreflang="ko" href="https://mikukjubu.com/blog/moving-homepage/" />
+<link rel="alternate" hreflang="x-default" href="https://mikukjubu.com/blog/moving-homepage/" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FFF6E8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/mk.css?v=20260924" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  .page-head{background:var(--cream-2)}
+  .mk-article .hand{font-family:var(--hand);font-size:28px;color:var(--coral);margin:2px 0 22px}
+  .mk-article .updated{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+  .mk-article .back{display:inline-block;margin-top:34px;font-weight:800;color:var(--coral);border-bottom:2px solid var(--coral)}
+  .tldr{background:var(--lime);border:var(--bd) solid var(--edge);border-radius:20px;padding:20px 24px;box-shadow:6px 6px 0 var(--edge);margin:6px 0 26px}
+  .tldr p{margin:0}
+  figure.shot{margin:24px 0 8px}
+  figure.shot img{display:block;width:100%;height:auto;border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);background:#fff;margin:0}
+  .small{font-size:14.5px;color:var(--ink-soft)}
+  .mk-article .exs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 8px}
+  .mk-article a.ex:not(.pill):not(.pill-line){display:block;background:#fff;color:var(--ink);border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);padding:16px 18px;line-height:1.55;transition:transform .15s,box-shadow .15s}
+  .mk-article a.ex:not(.pill):not(.pill-line):hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--edge)}
+  .mk-article a.ex b{display:block;font-size:18px}
+  .mk-article a.ex span{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:4px}
+  .mk-article a.vid:not(.pill):not(.pill-line){display:flex;gap:16px;align-items:center;background:var(--plum);color:var(--cream);border:var(--bd) solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);padding:12px;margin:18px 0 6px;line-height:1.5}
+  .mk-article a.vid img{width:200px;max-width:42%;height:auto;border-radius:12px;border:2px solid var(--edge);margin:0;flex:none}
+  .mk-article a.vid b{display:block;font-size:17px;color:#fff}
+  .mk-article a.vid span{display:block;font-size:14px;color:var(--lilac);margin-top:4px}
+  .honest{background:var(--cream);border:var(--bd) dashed var(--edge);border-radius:20px;padding:18px 22px;margin:16px 0 6px}
+  .honest p{margin:0 0 10px} .honest p:last-child{margin:0}
+  .step{background:#fff;border:var(--bd) solid var(--edge);border-radius:20px;box-shadow:6px 6px 0 var(--edge);padding:20px 22px;margin:22px 0}
+  .mk-article .step h3{margin:0 0 10px;font-size:21px}
+  .step h3 em{font-style:normal;background:var(--lime);border:2px solid var(--edge);border-radius:99px;padding:1px 10px;margin-right:6px;font-size:15px;vertical-align:2px}
+  .step ol{margin:6px 0 4px;padding-left:22px} .step ol li{margin:6px 0}
+  .ybtn{display:inline-block;width:100%;background:#FFD84D;color:var(--ink);font:800 17px/1.3 var(--kr);border:var(--bd) solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--edge);padding:12px 18px;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s}
+  .ybtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
+  .mk-article a.ybtn:not(.pill):not(.pill-line){color:var(--ink);border-bottom:var(--bd) solid var(--edge);width:auto}
+  .copy{background:#FFF8D6;border:3px solid #E9B800;border-radius:16px;padding:14px 16px;margin:14px 0}
+  .mk-article .copy p{margin:0 0 12px;font-size:15px;line-height:1.7}
+  .tip{border-left:5px solid #E9B800;background:var(--cream);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;font-size:15.5px;line-height:1.65}
+  .word{font-size:14.5px;color:var(--ink-soft)}
+  @media(max-width:640px){.mk-article .exs{grid-template-columns:1fr}
+    .mk-article a.vid:not(.pill):not(.pill-line){flex-direction:column;align-items:stretch}
+    .mk-article a.vid img{width:100%;max-width:100%}
+    .step{padding:18px 16px}}
+</style>
+<meta property="og:type" content="article" />
+<meta property="og:title" content="코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계" />
+<meta property="og:description" content="네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요." />
+<meta property="og:url" content="https://mikukjubu.com/blog/moving-homepage/" />
+<meta property="og:image" content="https://mikukjubu.com/img/moving-homepage-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://mikukjubu.com/img/moving-homepage-cover.png" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "코딩 몰라도 움직이는 홈페이지 첫 화면 만들 수 있을까? — 무료 틀 · 따라 하기 4단계", "description": "네, 코딩을 몰라도 만들 수 있어요. 무료 틀 파일에 챗GPT 그림 3장과 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 움직이는 첫 화면이 나와요.", "image": "https://mikukjubu.com/img/moving-homepage-cover.png", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "publisher": {"@type": "Person", "name": "미국주부", "url": "https://mikukjubu.com/"}, "mainEntityOfPage": "https://mikukjubu.com/blog/moving-homepage/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "움직이는 홈페이지 첫 화면 만들기", "step": [{"@type": "HowToStep", "position": 1, "name": "틀 파일 받기", "text": "틀 파일(index.html)을 받아 새 폴더에 넣어요."}, {"@type": "HowToStep", "position": 2, "name": "챗GPT로 그림 3장 만들기", "text": "그림 문장을 챗GPT에 붙여 넣어 뒷배경·가운데·앞 그림 3장을 받고 이름을 1, 2, 3으로 바꿔요."}, {"@type": "HowToStep", "position": 3, "name": "클로드에 올리고 문장 붙여 넣기", "text": "claude.ai 새 대화에 파일 4개를 올리고 만들기 문장을 붙여 넣은 뒤, 나온 index.html을 받아요."}, {"@type": "HowToStep", "position": 4, "name": "인터넷에 올리기", "text": "app.netlify.com/drop 에 폴더를 통째로 끌어다 놓으면 내 사이트 주소가 생겨요."}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "코딩을 몰라도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 코드는 클로드가 고쳐요. 직접 하는 일은 파일 받기, 챗GPT로 그림 만들기, 클로드에 문장 붙여 넣기, 폴더 끌어다 놓기 네 가지예요."}}, {"@type": "Question", "name": "돈이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "틀과 문장은 무료예요. 다만 클로드는 유료 요금제(Pro 이상)에서 하시는 게 편해요. 무료 요금제는 쓸 수 있는 양이 적어서 만들거나 다듬는 도중에 멈출 수 있어요."}}, {"@type": "Question", "name": "휴대폰에서도 보이나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰에서는 그림을 아래에 붙이고 위쪽을 큰 글자로 채워요. 그래도 위쪽이 비어 보이면 클로드에 「휴대폰에서 위쪽 빈 곳을 채워 주세요」라고 보내세요."}}, {"@type": "Question", "name": "받은 틀을 내 사이트에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 자유롭게 받아서 내 사이트에 쓰셔도 돼요. 예시 그림은 모두 AI로 만든 그림이에요."}}]}
+</script>
+<!-- Microsoft Clarity (project yx5quzbfyr, via Bing Webmaster Tools 2026-10-13) -->
+<script>
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "yx5quzbfyr");
+</script>
+</head>
+<body>
+
+<header class="mk-nav">
+  <div class="wrap mk-nav-in">
+    <a href="/" class="mk-logo" aria-label="미국주부 홈">
+      <span class="mk-tile">M</span>
+      <span>미국주부<small>Mompreneur Diary</small></span>
+    </a>
+    <nav class="mk-menu" id="mkMenu">
+      <a href="/blog/claude-skills/">클로드 스킬</a>
+      <a href="/#membership">멤버십</a>
+      <a href="/#youtube">영상</a>
+      <a href="/blog/">블로그</a>
+      <a href="/contact/">문의</a>
+    </nav>
+    <div class="mk-nav-right">
+      <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener" class="pill pill-coral">멤버십 가입 <span class="ar">↗</span></a>
+      <button class="mk-burger" id="mkBurger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag" style="color:var(--coral)">무료 자료</span>
+    <h1>움직이는 홈페이지<br />첫 화면 만들기</h1>
+  </div>
+</section>
+
+<main class="mk-article">
+<p class="hand">그림 3장 + 문장 한 줄</p>
+
+<div class="tldr">
+  <p><b>네, 코딩을 몰라도 만들 수 있어요.</b> 무료 틀 파일 하나에 챗GPT로 만든 그림 3장, 그리고 클로드에 붙여 넣을 문장 한 줄이면 스크롤할 때 그림이 층마다 따로 움직이는 내 주제 첫 화면이 나와요. 아래 4단계를 그대로 따라 하시면 돼요.</p>
+</div>
+<figure class="shot"><img src="/img/moving-homepage-cover.png" alt="클로드로 홈페이지 만들기 — 한 마디씩 다듬은 첫 화면" width="1200" height="675" /></figure>
+
+<h2>먼저 예시부터 열어 보세요</h2>
+<p>스크롤을 내려 보면 뒷배경·가운데·앞 그림이 다른 빠르기로 움직여요.</p>
+<div class="exs">
+  <a class="ex" href="/moving-homepage/examples/space/" target="_blank" rel="noopener"><b>🪐 우주 예시 열기</b><span>큰 글자가 내려가서 행성 뒤로 숨고, 여러 색 별이 반짝여요</span></a>
+  <a class="ex" href="/moving-homepage/examples/homeoffice/" target="_blank" rel="noopener"><b>🏠 홈오피스 예시 열기</b><span>노트북 쪽으로 다가가면서 아침 → 오후 → 밤으로 바뀌어요</span></a>
+</div>
+
+<h2>솔직하게: 틀 그대로는 완벽하지 않아요</h2>
+<div class="honest">
+  <p>틀과 문장은 무료예요. 다만 한 번에 딱 맞는 첫 화면이 나오지는 않아요. 그림에 따라 건물이나 물건이 바닥에서 <b>붕 떠 보일 수</b> 있고, 휴대폰에서는 <b>위쪽이 비어 보일 수</b> 있어요.</p>
+  <p>그럴 땐 클로드와 대화하면서 「건물을 바닥에 붙여 주세요」, 「휴대폰에서 위쪽 빈 곳을 큰 글자로 채워 주세요」처럼 <b>한 마디씩</b> 보내서 다듬으면 돼요.</p>
+  <p>이렇게 여러 번 주고받으려면 클로드는 <b>유료 요금제(Pro 이상)</b>가 편해요. 무료 요금제는 쓸 수 있는 양이 적어서 중간에 멈출 수 있어요.</p>
+</div>
+
+<a class="vid" href="https://www.youtube.com/watch?v=dB9buX9r7uA" target="_blank" rel="noopener">
+  <img src="/img/home/cover-moving-homepage.webp" alt="" width="960" height="540" loading="lazy" />
+  <div><b>▶ 영상으로 보기 — 한 마디씩 다듬은 첫 화면</b><span>2027년 1월 6일까지는 멤버십 회원에게 먼저 공개돼요. 회원이 아니시면 그때까지 영상이 안 열릴 수 있어요.</span></div>
+</a>
+
+<h2>들어 있는 기능</h2>
+<ul>
+  <li><b>층마다 따로 움직여요</b> — 뒷배경·가운데·앞 그림이 다른 빠르기로 움직여서 화면 안으로 들어가는 느낌이 나요.</li>
+  <li><b>큰 글자가 그림 뒤로 숨어요</b> — 글자를 그림 층 사이에 넣었어요.</li>
+  <li><b>별은 그림 파일이 아니에요</b> — 코드로 그린 별이라 가벼워요.</li>
+  <li><b>휴대폰 맞춤</b> — 휴대폰에선 그림을 아래에 붙이고 위쪽을 큰 글자로 채워요.</li>
+</ul>
+
+<h2>따라 하기 4단계</h2>
+
+<div class="step">
+  <h3><em>1단계</em>틀 파일 받기</h3>
+  <ol>
+    <li>아래 노란 버튼을 누르세요. <b>index.html</b> 파일 하나가 받아져요. (로그인 없어요)</li>
+    <li>바탕화면에 <b>새 폴더</b>를 하나 만들고, 받은 파일을 그 폴더에 넣어 두세요.</li>
+  </ol>
+  <p><a class="ybtn" href="/moving-homepage/examples/space/index.html" download="index.html">⬇ 틀 파일 받기 (index.html)</a></p>
+  <p class="word"><b>index.html</b> = 홈페이지 첫 화면이 들어 있는 파일이에요. 예시 그림까지 전부 받고 싶으면 <a href="https://github.com/mikukjubu-pro/moving-homepage" target="_blank" rel="noopener">깃허브 저장소</a>에서 받으세요.</p>
+</div>
+
+<div class="step">
+  <h3><em>2단계</em>챗GPT로 그림 3장 만들기</h3>
+  <ol>
+    <li>아래 노란 칸의 <b>「그림 문장 복사」</b>를 누르세요.</li>
+    <li><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> 을 열고, 입력 칸에 붙여 넣으세요. (Ctrl + V)</li>
+    <li><b>「꽃집」</b> 두 군데만 내 주제(카페, 공방, 학원…)로 바꾸고 보내세요.</li>
+    <li>그림이 나오면 그림을 누르고, 오른쪽 위 <b>⬇</b> → <b>「Download 3 images in this series」</b>(3장 모두 받기)를 누르세요.</li>
+    <li>받은 그림 3장을 1단계 폴더에 넣고, 이름을 <b>1, 2, 3</b> 으로 바꾸세요. 하늘·풍경 = <b>1</b>, 건물 = <b>2</b>, 앞쪽 꽃·풀 = <b>3</b>. (그림에 마우스 오른쪽 → 이름 바꾸기)</li>
+  </ol>
+  <div class="copy">
+    <p id="s1">꽃집 홈페이지 첫 화면에 쓸 그림을 세 장 만들어 주세요. 뒷배경(하늘과 먼 풍경) / 중간(꽃집 건물) / 앞(꽃과 풀) 세 장을 모두 같은 가로 16:9 크기로 만들고, 중간과 앞 두 장은 배경이 투명한 PNG로 만들어 주세요. 세 장을 겹쳐 놓으면 한 장면이 되게 해 주세요. 사람은 넣지 말아 주세요.</p>
+    <button type="button" class="ybtn" data-copy="s1">📋 그림 문장 복사</button>
+  </div>
+  <p class="word"><b>투명한 PNG</b> = 배경 없이 그림만 있는 파일이에요. 그래서 겹쳐 놓을 수 있어요.</p>
+</div>
+
+<div class="step">
+  <h3><em>3단계</em>클로드에 올리고 문장 붙여 넣기</h3>
+  <ol>
+    <li><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 에서 <b>새 대화</b>를 여세요.</li>
+    <li>입력 칸 왼쪽 아래 <b>+</b> → <b>「Upload or add files」</b>(파일 올리기) → 폴더 안 파일 4개(index.html, 1, 2, 3)를 모두 고르세요.</li>
+    <li>아래 노란 칸의 <b>「만들기 문장 복사」</b>를 누르고 붙여 넣으세요.</li>
+    <li><b>「꽃집」</b>만 내 주제로 바꾸고 보내세요. 몇 분 걸려요.</li>
+    <li>다 되면 오른쪽에 <b>새 index.html</b> 이 열려요. 위쪽 <b>Copy 옆 ∨</b> → <b>「Download as HTML」</b>을 누르세요.</li>
+    <li>받은 파일을 폴더에 넣고 이름을 <b>index.html</b> 로 바꾸세요. (옛 파일은 바꿔치기) 파일을 두 번 누르면 내 첫 화면이 열려요.</li>
+  </ol>
+  <div class="copy">
+    <p id="s2">첨부한 index.html 은 스크롤하면 그림 층이 따로따로 움직이는 홈페이지 첫 화면이에요. 움직이는 코드는 그대로 두고, 주제만 「꽃집」으로 바꿔서 완성된 index.html 파일 하나로 만들어 주세요. 같이 올린 그림 3장을 층 그림으로 써 주세요. 파일 이름은 1.png(뒷배경) · 2.png(가운데) · 3.png(앞)이고, index.html 과 같은 폴더에 둡니다. 큰 글자·제목·소개 글·버튼 글·색도 꽃집에 맞게 바꾸고, 휴대폰에서도 빈 공간 없이 보이게 해 주세요.</p>
+    <button type="button" class="ybtn" data-copy="s2">📋 만들기 문장 복사</button>
+  </div>
+  <div class="tip"><b>오른쪽 화면에 그림이 깨져 보여요?</b> 정상이에요. 클로드 화면에는 그림 파일이 없어서 그래요. 폴더에서 index.html 을 열면 그림이 보여요.</div>
+  <div class="tip"><b>결과 화면이 안 보이고 글자(코드)만 길게 나왔어요?</b> 「미리보기 보여 줘」라고 한 번 더 보내세요.</div>
+  <div class="tip"><b>고치고 싶으면?</b> 「전체 색을 하늘색 계열로 바꿔 주세요」처럼 말로 한 줄씩 보내면 돼요.</div>
+</div>
+
+<div class="step">
+  <h3><em>4단계</em>인터넷에 올리기</h3>
+  <ol>
+    <li><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> 을 여세요.</li>
+    <li>파일 4개가 든 <b>폴더를 통째로</b> 화면에 끌어다 놓으세요. 내 사이트 주소가 생겨요.</li>
+    <li>계속 쓰실 사이트라면 <b>이메일로 무료 가입</b>하고 내 사이트로 등록(Claim)해 두세요.</li>
+  </ol>
+  <p class="word"><b>넷리파이(Netlify)</b> = 내 사이트를 인터넷에 올려 두는 곳(호스팅)이에요.</p>
+</div>
+
+<h2>그림 없이 해 보고 싶다면</h2>
+<p>2단계를 건너뛰고, 3단계에서 틀 파일만 올린 뒤 아래 문장을 붙여 넣으세요. 클로드가 그림까지 코드로 그려 줘요.</p>
+<div class="copy">
+  <p id="s3">첨부한 index.html 은 스크롤하면 그림 층이 따로따로 움직이는 홈페이지 첫 화면이에요. 움직이는 코드는 그대로 두고, 주제만 「꽃집」으로 바꿔서 완성된 index.html 파일 하나로 만들어 주세요. 그림 파일(img 폴더)은 쓰지 말고, 하늘·먼 배경·가운데·앞 층 그림을 꽃집에 어울리게 코드(SVG)로 직접 그려 주세요. 큰 글자·제목·소개 글·버튼 글·색도 꽃집에 맞게 바꾸고, 휴대폰에서도 빈 공간 없이 보이게 해 주세요.</p>
+  <button type="button" class="ybtn" data-copy="s3">📋 그림 없이 만들기 문장 복사</button>
+</div>
+
+<h2>처음 보는 말</h2>
+<ul class="word">
+  <li><b>깃허브(GitHub)</b> — 파일을 무료로 올려 두고 나눠 주는 사이트예요. 틀 파일도 깃허브에 있어요.</li>
+  <li><b>클로드(Claude)</b> — 말로 시키면 코드를 짜 주는 AI 예요.</li>
+  <li><b>호스팅</b> — 내 사이트를 인터넷에 올려 두는 곳이에요.</li>
+</ul>
+
+<h2>자주 묻는 것</h2>
+<h3>코딩을 몰라도 되나요?</h3>
+<p>네. 코드는 클로드가 고쳐요. 직접 하는 일은 파일 받기, 챗GPT로 그림 만들기, 클로드에 문장 붙여 넣기, 폴더 끌어다 놓기 네 가지예요.</p>
+<h3>돈이 드나요?</h3>
+<p>틀과 문장은 무료예요. 다만 클로드는 유료 요금제(Pro 이상)에서 하시는 게 편해요. 무료 요금제는 쓸 수 있는 양이 적어서 만들거나 다듬는 도중에 멈출 수 있어요.</p>
+<h3>휴대폰에서도 보이나요?</h3>
+<p>네. 휴대폰에서는 그림을 아래에 붙이고 위쪽을 큰 글자로 채워요. 그래도 위쪽이 비어 보이면 클로드에 「휴대폰에서 위쪽 빈 곳을 채워 주세요」라고 보내세요.</p>
+<h3>받은 틀을 내 사이트에 써도 되나요?</h3>
+<p>네, 자유롭게 받아서 내 사이트에 쓰셔도 돼요. 예시 그림은 모두 AI로 만든 그림이에요.</p>
+
+<p class="updated">2026년 12월 13일 기준</p>
+
+<a href="/blog/" class="back">← 블로그로</a>
+</main>
+
+<!-- mem-cta 2026-12-10 -->
+<div style="max-width:880px;margin:56px auto 0;padding:0 18px"><aside style="background:#D7F24B;color:#180F2E;border:2.5px solid #180F2E;border-radius:22px;box-shadow:6px 6px 0 #180F2E;padding:22px 24px;font-family:Pretendard,system-ui,sans-serif;line-height:1.6;word-break:keep-all"><p style="margin:0;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#2E1A5E">YOUTUBE MEMBERSHIP</p><p style="margin:6px 0 0;font-size:20px;font-weight:900;letter-spacing:-.02em;color:#2E1A5E">이런 리서치·스킬, 멤버십이면 모두 받아요</p><p style="margin:8px 0 0;font-size:15.5px"><b>열정 등급 한 달 $9.99</b> — 클로드 스킬 · 영상마다 직접 조사한 리서치 원본 · 질문하면 답장까지 드려요.</p><p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener" style="display:inline-block;background:#2E1A5E;color:#fff;border:2.5px solid #180F2E;border-radius:99px;padding:9px 18px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 #180F2E;text-decoration:none">열정 등급 가입 ↗</a><a href="/#membership" style="display:inline-block;background:#fff;color:#180F2E;border:2.5px solid #180F2E;border-radius:99px;padding:9px 18px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 #180F2E;text-decoration:none">등급 비교 보기 →</a></p></aside></div>
+
+<footer class="mk-ft">
+  <div class="wrap">
+    <div class="mk-ft-top">
+      <div class="mk-ft-brand">
+        <a href="/" class="mk-logo"><span class="mk-tile">M</span><span>미국주부<small>Mompreneur Diary</small></span></a>
+        <p>미국에서 1인 사업하는 한국 주부. 온라인 마케팅 · 드랍쉬핑 · 온라인 셀러 컨설팅.</p>
+      </div>
+      <div class="mk-ft-col">
+        <h5>둘러보기</h5>
+        <a href="/#youtube">영상</a>
+        <a href="/blog/">블로그</a>
+        <a href="/blog/claude-skills/">클로드 스킬</a>
+        <a href="/#membership">멤버십</a>
+        <a href="/blog/coloring-book-taste/">무료 맛보기</a>
+        <a href="/blog/#game">게임</a>
+        <a href="/tools/">추천 프로그램</a>
+        <a href="/contact/">문의</a>
+        <a href="/contact/">1:1 컨설팅</a>
+      </div>
+      <div class="mk-ft-col">
+        <h5>커뮤니티 · 연결</h5>
+        <a href="https://www.youtube.com/@mikukjubu" target="_blank" rel="noopener">유튜브 구독하기 →</a>
+        <a href="https://www.youtube.com/channel/UCssWRwTEAY-UY7X7lvFi80w/join" target="_blank" rel="noopener">유튜브 멤버십 가입 →</a>
+        <a href="https://discord.gg/HgDDT2C6rs" target="_blank" rel="noopener">Discord 커뮤니티 →</a>
+        <a href="https://www.instagram.com/mikukjubu/" target="_blank" rel="noopener">인스타그램 @mikukjubu →</a>
+      </div>
+    </div>
+    <div class="mk-ft-bot">
+      <span>© 2026 미국주부 · Mompreneur Diary. All rights reserved.</span>
+      <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/disclosure.html">제휴 공시</a> · <a href="/en/">English</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).innerText, old=b.textContent;
+    function done(){b.textContent='✅ 복사됐어요';setTimeout(function(){b.textContent=old},1800);}
+    function legacy(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,legacy);}else{legacy();}
+  });
+});
+</script>
+<script src="/js/mk.js?v=20260924" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b3d857e23354a79b458004691c28056"}'></script>
+</body>
+</html>
